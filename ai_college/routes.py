@@ -260,3 +260,15 @@ Django — мощный фреймворк для больших приложе�
 Напиши точнее и я помогу! 😊"""
 
     return jsonify({'reply': reply})
+
+from flask_socketio import emit
+from app import socketio
+
+@socketio.on('send_message')
+def handle_message(data):
+    emit('receive_message', {
+        'user': current_user.name,
+        'text': data['text'],
+        'time': data['time'],
+        'avatar': current_user.name[0].upper()
+    }, broadcast=True)

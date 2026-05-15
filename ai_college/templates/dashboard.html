@@ -965,6 +965,9 @@
         <a class="menu-item" onclick="showPage('stats', this)"
           ><span class="menu-icon">📊</span> Статистика</a
         >
+        <a class="menu-item" onclick="showPage('groupchat', this)"
+          ><span class="menu-icon">💬</span> Чат группы</a
+        >
         <div class="menu-label" style="margin-top: 12px">AI</div>
         <a class="menu-item" onclick="showPage('ai', this)"
           ><span class="menu-icon">🤖</span> AI Помощник</a
@@ -2681,6 +2684,339 @@
         </div>
       </div>
 
+      <!-- GROUP CHAT -->
+      <div class="page" id="page-groupchat">
+        <div class="page-header">
+          <div class="page-title">💬 Чат группы CS 13-25</div>
+          <div class="page-sub">
+            Общайся с одногруппниками в реальном времени
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 280px; gap: 20px">
+          <!-- ЧАТОВОЕ ОКНО -->
+          <div class="chat-container" style="height: 650px">
+            <div class="chat-header-bar">
+              <div
+                style="
+                  width: 36px;
+                  height: 36px;
+                  border-radius: 50%;
+                  background: linear-gradient(135deg, #f093fb, #f5576c);
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  font-size: 18px;
+                "
+              >
+                👥
+              </div>
+              <div>
+                <div class="chat-ai-name">CS 13-25 — Общий чат</div>
+                <div class="chat-ai-status" id="online-count">● онлайн</div>
+              </div>
+            </div>
+
+            <div class="chat-messages" id="group-messages">
+              <div
+                style="
+                  text-align: center;
+                  padding: 20px;
+                  color: var(--muted);
+                  font-size: 13px;
+                "
+              >
+                👋 Добро пожаловать в чат группы CS 13-25!<br />Начни общение
+                первым.
+              </div>
+            </div>
+
+            <div class="chat-input-area">
+              <input
+                type="text"
+                class="chat-input"
+                id="group-input"
+                placeholder="Написать сообщение..."
+                onkeypress="if (event.key === 'Enter') sendGroupMsg();"
+              />
+              <button class="chat-send" onclick="sendGroupMsg()">➤</button>
+            </div>
+          </div>
+
+          <!-- УЧАСТНИКИ -->
+          <div>
+            <div class="table-card">
+              <div class="table-header">
+                <div class="table-title">👥 Участники</div>
+              </div>
+              <div style="padding: 8px 0">
+                <div
+                  style="
+                    padding: 10px 16px;
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                  "
+                >
+                  <div
+                    style="
+                      width: 8px;
+                      height: 8px;
+                      border-radius: 50%;
+                      background: var(--accent2);
+                      flex-shrink: 0;
+                    "
+                  ></div>
+                  <div
+                    style="
+                      width: 32px;
+                      height: 32px;
+                      border-radius: 50%;
+                      background: linear-gradient(
+                        135deg,
+                        var(--accent),
+                        var(--accent2)
+                      );
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      font-size: 12px;
+                      font-weight: 700;
+                    "
+                  >
+                    {{ current_user.name[0] }}
+                  </div>
+                  <div>
+                    <div style="font-size: 13px; font-weight: 600">
+                      {{ current_user.name }}
+                      <span
+                        style="
+                          font-size: 10px;
+                          color: var(--accent);
+                          background: rgba(108, 99, 255, 0.1);
+                          padding: 2px 8px;
+                          border-radius: 100px;
+                        "
+                        >Вы</span
+                      >
+                    </div>
+                    <div style="font-size: 11px; color: var(--muted)">
+                      онлайн
+                    </div>
+                  </div>
+                </div>
+                <div id="members-list">
+                  <div
+                    style="
+                      padding: 10px 16px;
+                      display: flex;
+                      align-items: center;
+                      gap: 10px;
+                    "
+                  >
+                    <div
+                      style="
+                        width: 8px;
+                        height: 8px;
+                        border-radius: 50%;
+                        background: var(--muted);
+                        flex-shrink: 0;
+                      "
+                    ></div>
+                    <div
+                      style="
+                        width: 32px;
+                        height: 32px;
+                        border-radius: 50%;
+                        background: rgba(255, 255, 255, 0.08);
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-size: 12px;
+                        font-weight: 700;
+                      "
+                    >
+                      А
+                    </div>
+                    <div>
+                      <div style="font-size: 13px; font-weight: 600">
+                        Абдукаюмов Абубакир
+                      </div>
+                      <div style="font-size: 11px; color: var(--muted)">
+                        не в сети
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    style="
+                      padding: 10px 16px;
+                      display: flex;
+                      align-items: center;
+                      gap: 10px;
+                    "
+                  >
+                    <div
+                      style="
+                        width: 8px;
+                        height: 8px;
+                        border-radius: 50%;
+                        background: var(--muted);
+                        flex-shrink: 0;
+                      "
+                    ></div>
+                    <div
+                      style="
+                        width: 32px;
+                        height: 32px;
+                        border-radius: 50%;
+                        background: rgba(255, 255, 255, 0.08);
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-size: 12px;
+                        font-weight: 700;
+                      "
+                    >
+                      А
+                    </div>
+                    <div>
+                      <div style="font-size: 13px; font-weight: 600">
+                        Абдылдаев Атай
+                      </div>
+                      <div style="font-size: 11px; color: var(--muted)">
+                        не в сети
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    style="
+                      padding: 10px 16px;
+                      display: flex;
+                      align-items: center;
+                      gap: 10px;
+                    "
+                  >
+                    <div
+                      style="
+                        width: 8px;
+                        height: 8px;
+                        border-radius: 50%;
+                        background: var(--muted);
+                        flex-shrink: 0;
+                      "
+                    ></div>
+                    <div
+                      style="
+                        width: 32px;
+                        height: 32px;
+                        border-radius: 50%;
+                        background: rgba(255, 255, 255, 0.08);
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-size: 12px;
+                        font-weight: 700;
+                      "
+                    >
+                      А
+                    </div>
+                    <div>
+                      <div style="font-size: 13px; font-weight: 600">
+                        Абсаламов Марсел
+                      </div>
+                      <div style="font-size: 11px; color: var(--muted)">
+                        не в сети
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    style="
+                      padding: 10px 16px;
+                      display: flex;
+                      align-items: center;
+                      gap: 10px;
+                    "
+                  >
+                    <div
+                      style="
+                        width: 8px;
+                        height: 8px;
+                        border-radius: 50%;
+                        background: var(--muted);
+                        flex-shrink: 0;
+                      "
+                    ></div>
+                    <div
+                      style="
+                        width: 32px;
+                        height: 32px;
+                        border-radius: 50%;
+                        background: rgba(255, 255, 255, 0.08);
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-size: 12px;
+                        font-weight: 700;
+                      "
+                    >
+                      А
+                    </div>
+                    <div>
+                      <div style="font-size: 13px; font-weight: 600">
+                        Азаматов Рамазан
+                      </div>
+                      <div style="font-size: 11px; color: var(--muted)">
+                        не в сети
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    style="
+                      padding: 10px 16px;
+                      display: flex;
+                      align-items: center;
+                      gap: 10px;
+                    "
+                  >
+                    <div
+                      style="
+                        width: 8px;
+                        height: 8px;
+                        border-radius: 50%;
+                        background: var(--muted);
+                        flex-shrink: 0;
+                      "
+                    ></div>
+                    <div
+                      style="
+                        width: 32px;
+                        height: 32px;
+                        border-radius: 50%;
+                        background: rgba(255, 255, 255, 0.08);
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-size: 12px;
+                        font-weight: 700;
+                      "
+                    >
+                      А
+                    </div>
+                    <div>
+                      <div style="font-size: 13px; font-weight: 600">
+                        Акбаралиев Маруф
+                      </div>
+                      <div style="font-size: 11px; color: var(--muted)">
+                        не в сети
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- AI -->
       <div class="page" id="page-ai">
         <div class="page-header">
@@ -3380,6 +3716,49 @@
         updateStats();
         runHomeAnimations();
       });
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.min.js"></script>
+    <script>
+      const socket = io();
+      const myName = "{{ current_user.name }}";
+
+      socket.on("connect", () => {
+        console.log("Подключён к чату!");
+      });
+
+      socket.on("receive_message", (data) => {
+        const messages = document.getElementById("group-messages");
+        const isMe = data.user === myName;
+        messages.insertAdjacentHTML(
+          "beforeend",
+          `
+      <div class="msg ${isMe ? "user-msg" : "ai-msg"}" style="margin-bottom:4px;">
+        <div class="msg-av" style="background:${isMe ? "var(--accent)" : "rgba(240,147,251,0.2)"};font-size:12px;font-weight:700;">${data.avatar}</div>
+        <div style="max-width:70%;">
+          ${!isMe ? `<div style="font-size:11px;color:var(--muted);margin-bottom:4px;padding-left:4px;">${data.user}</div>` : ""}
+          <div class="msg-text" style="${isMe ? "background:var(--accent);border-bottom-right-radius:4px;" : "background:rgba(240,147,251,0.1);border:1px solid rgba(240,147,251,0.2);border-bottom-left-radius:4px;"}">
+            ${data.text}
+            <div style="font-size:10px;opacity:0.6;margin-top:4px;text-align:right;">${data.time}</div>
+          </div>
+        </div>
+      </div>
+    `,
+        );
+        messages.scrollTop = messages.scrollHeight;
+      });
+
+      function sendGroupMsg() {
+        const input = document.getElementById("group-input");
+        const text = input.value.trim();
+        if (!text) return;
+        const now = new Date();
+        const time =
+          now.getHours().toString().padStart(2, "0") +
+          ":" +
+          now.getMinutes().toString().padStart(2, "0");
+        socket.emit("send_message", { text, time });
+        input.value = "";
+      }
     </script>
   </body>
 </html>
