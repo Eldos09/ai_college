@@ -1110,36 +1110,36 @@
       <nav class="sidebar-menu">
         <div class="menu-label">Главное</div>
         <a class="menu-item active" onclick="showPage('home', this)"
-          ><span class="menu-icon">🏠</span> Главная</a
+          ><span class="menu-icon">🏠︎</span> Главная</a
         >
         <a class="menu-item" onclick="showPage('schedule', this)"
-          ><span class="menu-icon">📅</span> Расписание</a
+          ><span class="menu-icon">🗒</span> Расписание</a
         >
         <a class="menu-item" onclick="showPage('homework', this)"
-          ><span class="menu-icon">📝</span> Домашние задания</a
+          ><span class="menu-icon">🗐</span> Домашние задания</a
         >
         <a class="menu-item" onclick="showPage('calendar', this)"
-          ><span class="menu-icon">🗓️</span> Календарь</a
+          ><span class="menu-icon">🗓</span> Календарь</a
         >
         <div class="menu-label" style="margin-top: 12px">Люди</div>
         <a class="menu-item" onclick="showPage('students', this)"
-          ><span class="menu-icon">👥</span> Студенты</a
+          ><span class="menu-icon">✍︎</span> Студенты</a
         >
         <a class="menu-item" onclick="showPage('teachers', this)"
-          ><span class="menu-icon">👨‍🏫</span> Преподаватели</a
+          ><span class="menu-icon">🕮</span> Преподаватели</a
         >
         <a class="menu-item" onclick="showPage('attendance', this)"
-          ><span class="menu-icon">✅</span> Посещаемость</a
+          ><span class="menu-icon">✓</span> Посещаемость</a
         >
         <a class="menu-item" onclick="showPage('stats', this)"
-          ><span class="menu-icon">📊</span> Статистика</a
+          ><span class="menu-icon">〽</span> Статистика</a
         >
         <a class="menu-item" onclick="showPage('groupchat', this)"
-          ><span class="menu-icon">💬</span> Чат группы</a
+          ><span class="menu-icon">✉</span> Чат группы</a
         >
         <div class="menu-label" style="margin-top: 12px">AI</div>
         <a class="menu-item" onclick="showPage('ai', this)"
-          ><span class="menu-icon">🤖</span> AI Помощник</a
+          ><span class="menu-icon">✧</span> AI Помощник</a
         >
       </nav>
       <div class="sidebar-user">
@@ -1157,7 +1157,7 @@
     <!-- TOPBAR -->
     <div class="topbar">
       <div class="search-wrap">
-        <span class="search-icon">🔍</span>
+        <span class="search-icon">🔎︎</span>
         <input
           type="text"
           class="search-input"
@@ -1173,7 +1173,7 @@
       >
         <div class="notif-wrap">
           <div class="notif-btn" onclick="toggleNotif()">
-            🔔
+            🕭
             <div class="notif-badge" id="notif-badge">5</div>
           </div>
           <div class="notif-panel" id="notif-panel">
@@ -1205,7 +1205,7 @@
               <div class="notif-dot"></div>
               <div>
                 <div class="notif-text">
-                  ⏰ Срочно! Эссе по English сдать завтра
+                  ⏱ Срочно! Эссе по English сдать завтра
                 </div>
                 <div class="notif-time">1 час назад</div>
               </div>
@@ -1214,7 +1214,7 @@
               <div class="notif-dot"></div>
               <div>
                 <div class="notif-text">
-                  📝 Новое ДЗ по Алгебре — дедлайн в среду
+                  🗒 Новое ДЗ по Алгебре — дедлайн в среду
                 </div>
                 <div class="notif-time">2 часа назад</div>
               </div>
@@ -1223,7 +1223,7 @@
               <div class="notif-dot"></div>
               <div>
                 <div class="notif-text">
-                  📅 Сегодня 5 уроков. Первый в 09:00 — Алгебра
+                  🗒 Сегодня 5 уроков. Первый в 09:00 — Алгебра
                 </div>
                 <div class="notif-time">Сегодня утром</div>
               </div>
@@ -1232,7 +1232,7 @@
               <div class="notif-dot read"></div>
               <div>
                 <div class="notif-text">
-                  ✅ Посещаемость за среду — 100%! Отлично!
+                  ✓ Посещаемость за среду — 100%! Отлично!
                 </div>
                 <div class="notif-time">Вчера</div>
               </div>
@@ -1247,7 +1247,7 @@
       <div class="page active" id="page-home">
         <div class="page-header">
           <div class="page-title">
-            Привет, {{ current_user.name.split()[0] }}! 👋
+            Привет, {{ current_user.name.split()[0] }}! ✋︎
           </div>
           <div class="page-sub">
             Добро пожаловать в UniCore — Salymbekov University
@@ -1255,22 +1255,22 @@
         </div>
         <div class="cards-grid">
           <div class="stat-card">
-            <div class="stat-card-icon">📅</div>
+            <div class="stat-card-icon">🗒</div>
             <div class="stat-card-num" id="anim-lessons">0</div>
             <div class="stat-card-label">Уроков сегодня</div>
           </div>
           <div class="stat-card">
-            <div class="stat-card-icon">📝</div>
+            <div class="stat-card-icon">🗐</div>
             <div class="stat-card-num" id="anim-hw">0</div>
             <div class="stat-card-label">Домашних заданий</div>
           </div>
           <div class="stat-card">
-            <div class="stat-card-icon">👥</div>
+            <div class="stat-card-icon">𓂃✍︎</div>
             <div class="stat-card-num" id="anim-students">0</div>
             <div class="stat-card-label">Студентов в группе</div>
           </div>
           <div class="stat-card">
-            <div class="stat-card-icon">✅</div>
+            <div class="stat-card-icon">✓</div>
             <div class="stat-card-num" id="home-percent">0%</div>
             <div class="stat-card-label">Посещаемость</div>
           </div>
@@ -1325,7 +1325,7 @@
           </div>
           <div class="table-card">
             <div class="table-header">
-              <div class="table-title">🗓️ Ближайшие события</div>
+              <div class="table-title">🗓 Ближайшие события</div>
             </div>
             <div style="padding: 8px 0">
               <div
@@ -1468,7 +1468,7 @@
       <!-- SCHEDULE -->
       <div class="page" id="page-schedule">
         <div class="page-header">
-          <div class="page-title">📅 Расписание уроков</div>
+          <div class="page-title">🗒 Расписание уроков</div>
           <div class="page-sub">Расписание на неделю — группа CS 13-25</div>
         </div>
         <div class="schedule-grid">
@@ -1616,7 +1616,7 @@
           "
         >
           <div>
-            <div class="page-title">📝 Домашние задания</div>
+            <div class="page-title">🗐 Домашние задания</div>
             <div class="page-sub">Актуальные задания группы CS 13-25</div>
           </div>
           <button
@@ -1631,7 +1631,7 @@
             <div>
               <div class="hw-subject">Алгебра</div>
               <div class="hw-title">Задачи стр.87 №5-12 — Бактыбаевна А.</div>
-              <div class="hw-deadline">⏰ Дедлайн: Среда</div>
+              <div class="hw-deadline">⏱ Дедлайн: Среда</div>
             </div>
             <span class="badge badge-red">Срочно</span>
           </div>
@@ -1641,7 +1641,7 @@
               <div class="hw-title">
                 Эссе на тему "Technology in our life" — Моне Р.
               </div>
-              <div class="hw-deadline">⏰ Дедлайн: Завтра</div>
+              <div class="hw-deadline">⏱ Дедлайн: Завтра</div>
             </div>
             <span class="badge badge-red">Срочно</span>
           </div>
@@ -1651,7 +1651,7 @@
               <div class="hw-title">
                 Сделать адаптивную страницу на HTML/CSS — Заирбеков Б.
               </div>
-              <div class="hw-deadline">⏰ Дедлайн: Четверг</div>
+              <div class="hw-deadline">⏱ Дедлайн: Четверг</div>
             </div>
             <span class="badge badge-yellow">В процессе</span>
           </div>
@@ -1661,7 +1661,7 @@
               <div class="hw-title">
                 Реферат: История Кыргызстана XX века — Тологон к М.
               </div>
-              <div class="hw-deadline">⏰ Дедлайн: Пятница</div>
+              <div class="hw-deadline">⏱ Дедлайн: Пятница</div>
             </div>
             <span class="badge badge-yellow">В процессе</span>
           </div>
@@ -1669,7 +1669,7 @@
             <div>
               <div class="hw-subject">ЧиО</div>
               <div class="hw-title">Конспект главы 3 — Тологон к М.</div>
-              <div class="hw-deadline">⏰ Сдано</div>
+              <div class="hw-deadline">⏱ Сдано</div>
             </div>
             <span class="badge badge-green">Сдано</span>
           </div>
@@ -1687,7 +1687,7 @@
           "
         >
           <div>
-            <div class="page-title">🗓️ Календарь событий</div>
+            <div class="page-title">🗓 Календарь событий</div>
             <div class="page-sub">Экзамены и мероприятия группы CS 13-25</div>
           </div>
           <button
@@ -1746,9 +1746,9 @@
       <!-- STUDENTS -->
       <div class="page" id="page-students">
         <div class="page-header">
-          <div class="page-title">👥 Список студентов</div>
+          <div class="page-title">𓂃✍︎ Список студентов</div>
           <div class="page-sub">
-            Нажми на имя студента чтобы увидеть профиль 👆
+            Нажми на имя студента чтобы увидеть профиль
           </div>
         </div>
         <div class="table-card">
@@ -1797,11 +1797,11 @@
                     'Абдылдаев Атай',
                     'CS 13-25',
                     '1',
-                    'atai@su.edu.kg',
+                    'vaauukajf@gmail.com',
                     'Кыргызстан',
-                    '2010',
-                    '+996 700 100 002',
-                    'Бишкек, ул. Чуй 12',
+                    '04.06.2010',
+                    '+996 700 323 845',
+                    'Бишкек,Джал ул. Чуй 12',
                   )
                 "
               >
@@ -1809,7 +1809,7 @@
                 <td>Абдылдаев Атай</td>
                 <td>CS 13-25</td>
                 <td>1</td>
-                <td>atai@su.edu.kg</td>
+                <td>vaauukajf@gmail.com</td>
                 <td><span class="badge badge-green">Учится</span></td>
               </tr>
               <tr
@@ -1819,11 +1819,11 @@
                     'Абсаламов Марсел',
                     'CS 13-25',
                     '1',
-                    'marsel@su.edu.kg',
+                    'absalamov.marsel@mail.ru',
                     'Кыргызстан',
-                    '2009',
-                    '+996 700 100 003',
-                    'Ош, ул. Ленина 78',
+                    '10.09.2009 ',
+                    '+996 703 666 909',
+                    'Бишкек, Филармония',
                   )
                 "
               >
@@ -1831,7 +1831,7 @@
                 <td>Абсаламов Марсел</td>
                 <td>CS 13-25</td>
                 <td>1</td>
-                <td>marsel@su.edu.kg</td>
+                <td>absalamov.marsel@mail.ru</td>
                 <td><span class="badge badge-green">Учится</span></td>
               </tr>
               <tr
@@ -1863,11 +1863,11 @@
                     'Акбаралиев Маруф',
                     'CS 13-25',
                     '1',
-                    'maruf@su.edu.kg',
+                    'marufakbaraliev21@gmail.com',
                     'Кыргызстан',
-                    '2009',
-                    '+996 700 100 005',
-                    'Бишкек, ул. Токтогула 33',
+                    '31.01.2009',
+                    '+996 500 725 263',
+                    'Бишкек, Рухий Мурас',
                   )
                 "
               >
@@ -1875,7 +1875,7 @@
                 <td>Акбаралиев Маруф</td>
                 <td>CS 13-25</td>
                 <td>1</td>
-                <td>maruf@su.edu.kg</td>
+                <td>marufakbaraliev21@gmail.com</td>
                 <td><span class="badge badge-green">Учится</span></td>
               </tr>
               <tr
@@ -1885,11 +1885,11 @@
                     'Анарбеков Акылбек',
                     'CS 13-25',
                     '1',
-                    'akylbek@su.edu.kg',
+                    'aanarbekov888@gmail.com',
                     'Кыргызстан',
-                    '2009',
-                    '+996 700 100 006',
-                    'Бишкек, мкр. Аламедин 14',
+                    '06.05.2009',
+                    '+996 703 014 242',
+                    'Бишкек, Село Кок-Джар(панорама)',
                   )
                 "
               >
@@ -1897,7 +1897,7 @@
                 <td>Анарбеков Акылбек</td>
                 <td>CS 13-25</td>
                 <td>1</td>
-                <td>akylbek@su.edu.kg</td>
+                <td>aanarbekov888@gmail.com</td>
                 <td><span class="badge badge-green">Учится</span></td>
               </tr>
               <tr
@@ -1907,11 +1907,11 @@
                     'Асанбекова Үмүтай',
                     'CS 13-25',
                     '1',
-                    'umutai@su.edu.kg',
+                    'umutajasanbekova@gmail.com',
                     'Кыргызстан',
-                    '2009',
-                    '+996 700 100 007',
-                    'Бишкек, ул. Байтик Баатыра 9',
+                    '20.02.2010',
+                    '+996 501 100 220',
+                    'Бишкек, ул. аэрофлот 97',
                   )
                 "
               >
@@ -1919,7 +1919,7 @@
                 <td>Асанбекова Үмүтай</td>
                 <td>CS 13-25</td>
                 <td>1</td>
-                <td>umutai@su.edu.kg</td>
+                <td>umutajasanbekova@gmail.com</td>
                 <td><span class="badge badge-red">Отчисление</span></td>
               </tr>
               <tr
@@ -1929,11 +1929,11 @@
                     'Бейшенбеков Эмир',
                     'CS 13-25',
                     '1',
-                    'emir@su.edu.kg',
+                    'kntbkvch2705@gmail.com',
                     'Кыргызстан',
-                    '2009',
-                    '+996 700 100 008',
-                    'Бишкек, пр. Жибек Жолу 44',
+                    '27.05.2009',
+                    '+996 995 998 050',
+                    'Бишкек, Исакеева 18/1',
                   )
                 "
               >
@@ -1941,7 +1941,7 @@
                 <td>Бейшенбеков Эмир</td>
                 <td>CS 13-25</td>
                 <td>1</td>
-                <td>emir@su.edu.kg</td>
+                <td>kntbkvch2705@gmail.com</td>
                 <td><span class="badge badge-green">Учится</span></td>
               </tr>
               <tr
@@ -2014,14 +2014,36 @@
                 class="clickable-row"
                 onclick="
                   showStudent(
+                    'Каниетов Элдар',
+                    'CS 13-25',
+                    '1',
+                    'eldarkanietov@gmail.com',
+                    'Кыргызстан',
+                    '21.07.2009',
+                    '+996 997 998 063 ',
+                    'Бишкек,Ул Кырман 101/3',
+                  )
+                "
+              >
+                <td>2</td>
+                <td>Каниетов Элдар</td>
+                <td>CS 13-25</td>
+                <td>1</td>
+                <td>eldarkanietov @gmail.com</td>
+                <td><span class="badge badge-green">Учится</span></td>
+              </tr>
+              <tr
+                class="clickable-row"
+                onclick="
+                  showStudent(
                     'Койлубаев Билал',
                     'CS 13-25',
                     '1',
-                    'bilal@su.edu.kg',
+                    'denlove.32.09@gmail.com',
                     'Кыргызстан',
                     '2010',
-                    '+996 700 100 012',
-                    'Токмок, ул. Ленина 3',
+                    '+996 509 776 644',
+                    'Бишкек, Красный строитель #32',
                   )
                 "
               >
@@ -2029,7 +2051,7 @@
                 <td>Койлубаев Билал</td>
                 <td>CS 13-25</td>
                 <td>1</td>
-                <td>bilal@su.edu.kg</td>
+                <td>denlove.32.09@gmail.com</td>
                 <td><span class="badge badge-green">Учится</span></td>
               </tr>
               <tr
@@ -2107,9 +2129,9 @@
                     '1',
                     'sezim@su.edu.kg',
                     'Кыргызстан',
-                    '2009',
-                    '+996 700 100 016',
-                    'Бишкек, ул. Медерова 7',
+                    '12.06.2009',
+                    '+996 500 271 313',
+                    'Бишкек, Ак Ордо 2',
                   )
                 "
               >
@@ -2172,9 +2194,9 @@
       <!-- TEACHERS -->
       <div class="page" id="page-teachers">
         <div class="page-header">
-          <div class="page-title">👨‍🏫 Преподаватели</div>
+          <div class="page-title">🕮 Преподаватели</div>
           <div class="page-sub">
-            Нажми на имя преподавателя чтобы увидеть профиль 👆
+            Нажми на имя преподавателя чтобы увидеть профиль
           </div>
         </div>
         <div class="table-card">
@@ -2368,7 +2390,7 @@
       <!-- ATTENDANCE -->
       <div class="page" id="page-attendance">
         <div class="page-header">
-          <div class="page-title">✅ Посещаемость</div>
+          <div class="page-title">✓ Посещаемость</div>
           <div class="page-sub">
             Отмечай присутствие студентов группы CS 13-25
           </div>
@@ -2674,39 +2696,39 @@
       <!-- STATS -->
       <div class="page" id="page-stats">
         <div class="page-header">
-          <div class="page-title">📊 Статистика посещаемости</div>
+          <div class="page-title">〽 Статистика посещаемости</div>
           <div class="page-sub">Группа CS 13-25 — Salymbekov University</div>
         </div>
         <div class="cards-grid" style="margin-bottom: 28px">
           <div class="stat-card">
-            <div class="stat-card-icon">✅</div>
+            <div class="stat-card-icon">✓</div>
             <div class="stat-card-num" id="cnt-present">17</div>
             <div class="stat-card-label">Присутствуют сегодня</div>
           </div>
           <div class="stat-card">
-            <div class="stat-card-icon">❌</div>
+            <div class="stat-card-icon">✗</div>
             <div class="stat-card-num" id="cnt-absent">1</div>
             <div class="stat-card-label">Отсутствуют сегодня</div>
           </div>
           <div class="stat-card">
-            <div class="stat-card-icon">📈</div>
+            <div class="stat-card-icon">〽</div>
             <div class="stat-card-num" id="cnt-percent">92%</div>
             <div class="stat-card-label">Посещаемость за неделю</div>
           </div>
           <div class="stat-card">
-            <div class="stat-card-icon">🏫</div>
+            <div class="stat-card-icon">𖠿</div>
             <div class="stat-card-num">18</div>
             <div class="stat-card-label">Всего студентов</div>
           </div>
         </div>
         <div class="table-card" style="padding: 28px; margin-bottom: 24px">
           <div class="table-title" style="margin-bottom: 24px">
-            📅 Посещаемость по дням недели
+            ✓ Посещаемость по дням недели
           </div>
           <div class="bar-wrap">
             <div class="bar-col">
-              <div class="bar-pct">94%</div>
-              <div class="bar" style="height: 188px">
+              <div class="bar-pct">79%</div>
+              <div class="bar" style="height: 160px">
                 <div class="bar-count">17/18</div>
               </div>
               <div class="bar-day">Пн</div>
@@ -2743,7 +2765,7 @@
         </div>
         <div class="table-card" style="padding: 28px; margin-bottom: 24px">
           <div class="table-title" style="margin-bottom: 20px">
-            👥 Посещаемость по студентам за неделю
+            ✓ Посещаемость по студентам за неделю
           </div>
           <div style="display: flex; flex-direction: column; gap: 14px">
             <div class="progress-row">
@@ -2796,6 +2818,23 @@
                 ></div>
               </div>
               <div class="progress-pct" style="color: var(--accent2)">95%</div>
+            </div>
+             <div class="progress-row">
+              <div class="progress-name">Койлубаев Билал</div>
+              <div class="progress-bar-wrap">
+                <div
+                  class="progress-bar"
+                  style="
+                    width: 98%;
+                    background: linear-gradient(
+                      90deg,
+                      var(--accent),
+                      var(--accent2)
+                    );
+                  "
+                ></div>
+              </div>
+              <div class="progress-pct" style="color: var(--accent2)">98%</div>
             </div>
             <div class="progress-row">
               <div class="progress-name">Абсаламов Марсел</div>
@@ -2908,12 +2947,29 @@
               </div>
               <div class="progress-pct" style="color: #ffc800">75%</div>
             </div>
+             <div class="progress-row">
+              <div class="progress-name">Ишенбеков Эльдар</div>
+              <div class="progress-bar-wrap">
+                <div
+                  class="progress-bar"
+                  style="
+                    width: 87%;
+                    background: linear-gradient(
+                      90deg,
+                      var(--accent),
+                      var(--accent2)
+                    );
+                  "
+                ></div>
+              </div>
+              <div class="progress-pct" style="color: var(--accent2)">87%</div>
+            </div>
           </div>
         </div>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px">
           <div class="table-card" style="padding: 24px">
             <div class="table-title" style="margin-bottom: 16px">
-              🏆 Лучшая посещаемость
+              🜲 Лучшая посещаемость
             </div>
             <div style="display: flex; flex-direction: column; gap: 12px">
               <div class="rank-item">
@@ -2968,7 +3024,7 @@
           </div>
           <div class="table-card" style="padding: 24px">
             <div class="table-title" style="margin-bottom: 16px">
-              ⚠️ Требуют внимания
+              ⚠︎ Требуют внимания
             </div>
             <div style="display: flex; flex-direction: column; gap: 12px">
               <div class="rank-item">
@@ -2977,7 +3033,7 @@
                     class="rank-num"
                     style="background: rgba(255, 80, 80, 0.15); font-size: 16px"
                   >
-                    ⚠️
+                    ⚠︎
                   </div>
                   <span style="font-size: 13px; font-weight: 500"
                     >Анарбеков Акылбек</span
@@ -2991,7 +3047,7 @@
                     class="rank-num"
                     style="background: rgba(255, 200, 0, 0.15); font-size: 16px"
                   >
-                    ⚠️
+                    ⚠︎
                   </div>
                   <span style="font-size: 13px; font-weight: 500"
                     >Томаев Марат</span
@@ -3005,7 +3061,7 @@
                     class="rank-num"
                     style="background: rgba(255, 200, 0, 0.15); font-size: 16px"
                   >
-                    ⚠️
+                    ⚠︎
                   </div>
                   <span style="font-size: 13px; font-weight: 500"
                     >Бейшенбеков Эмир</span
@@ -3021,13 +3077,13 @@
       <!-- GROUP CHAT -->
       <div class="page" id="page-groupchat">
         <div class="page-header">
-          <div class="page-title">💬 Чат группы CS 13-25</div>
+          <div class="page-title">✉ Чат группы CS 13-25</div>
           <div class="page-sub">
             Общайся с одногруппниками в реальном времени
           </div>
         </div>
         <div style="display: grid; grid-template-columns: 1fr 280px; gap: 20px">
-          <div class="chat-container" style="height: 650px">
+          <div class="chat-container" style="height: 480px">
             <div class="chat-header-bar">
               <div
                 style="
@@ -3038,10 +3094,10 @@
                   display: flex;
                   align-items: center;
                   justify-content: center;
-                  font-size: 18px;
+                  font-size: 29px;
                 "
               >
-                👥
+                ✍︎
               </div>
               <div>
                 <div class="chat-ai-name">CS 13-25 — Общий чат</div>
@@ -3057,7 +3113,7 @@
                   font-size: 13px;
                 "
               >
-                👋 Добро пожаловать в чат группы CS 13-25!<br />Начни общение
+                Добро пожаловать в чат группы CS 13-25!<br />Начни общение
                 первым.
               </div>
             </div>
@@ -3075,7 +3131,7 @@
           <div>
             <div class="table-card">
               <div class="table-header">
-                <div class="table-title">👥 Участники</div>
+                <div class="table-title">✍︎ Участники</div>
               </div>
               <div style="padding: 8px 0">
                 <div
@@ -3264,17 +3320,66 @@
         </div>
       </div>
 
+      <script>
+        function sendGroupMsg() {
+          const input = document.getElementById("group-input");
+          const msgs = document.getElementById("group-messages");
+          const text = input.value.trim();
+          if (!text) return;
+
+          const welcome = msgs.querySelector(
+            'div[style*="text-align: center"]',
+          );
+          if (welcome) welcome.remove();
+
+          const row = document.createElement("div");
+          row.style.cssText =
+            "display:flex; align-items:flex-end; gap:8px; flex-direction:row-reverse; margin-bottom:6px;";
+
+          const avatar = document.createElement("div");
+          avatar.style.cssText =
+            "width:28px; height:28px; border-radius:50%; background:linear-gradient(135deg,var(--accent),var(--accent2)); display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; flex-shrink:0;";
+          avatar.textContent = "{{ current_user.name[0] }}";
+
+          const content = document.createElement("div");
+          content.style.cssText =
+            "display:flex; flex-direction:column; align-items:flex-end; max-width:65%;";
+
+          const bubble = document.createElement("div");
+          bubble.style.cssText =
+            "background:var(--accent); color:#fff; padding:9px 13px; border-radius:16px 16px 4px 16px; font-size:13px; line-height:1.5; word-break:break-word;";
+          bubble.textContent = text;
+
+          const time = document.createElement("div");
+          time.style.cssText =
+            "font-size:10px; color:var(--muted); margin-top:3px;";
+          const now = new Date();
+          time.textContent =
+            now.getHours().toString().padStart(2, "0") +
+            ":" +
+            now.getMinutes().toString().padStart(2, "0");
+
+          content.appendChild(bubble);
+          content.appendChild(time);
+          row.appendChild(content);
+          row.appendChild(avatar);
+
+          msgs.appendChild(row);
+          msgs.scrollTop = msgs.scrollHeight;
+          input.value = "";
+        }
+      </script>
       <!-- AI -->
       <div class="page" id="page-ai">
         <div class="page-header">
-          <div class="page-title">🤖 AI Помощник</div>
+          <div class="page-title">✧ AI Помощник</div>
           <div class="page-sub">
             Задай любой вопрос об учёбе в Salymbekov University
           </div>
         </div>
         <div class="chat-container">
           <div class="chat-header-bar">
-            <div class="chat-avatar-ai">🤖</div>
+            <div class="chat-avatar-ai">✧</div>
             <div>
               <div class="chat-ai-name">UniCore Помощник</div>
               <div class="chat-ai-status">● онлайн — Salymbekov University</div>
@@ -3282,9 +3387,9 @@
           </div>
           <div class="chat-messages" id="chat-messages">
             <div class="msg ai-msg">
-              <div class="msg-av">🤖</div>
+              <div class="msg-av">✧</div>
               <div class="msg-text">
-                Салам, {{ current_user.name.split()[0] }}! 👋 Мен сенин AI
+                Салам, {{ current_user.name.split()[0] }}! ✋︎ Мен сенин AI
                 жардамчыңмын — UniCore.<br /><br />Спроси меня о расписании,
                 домашних заданиях, экзаменах, событиях или преподавателях!
               </div>
@@ -3352,24 +3457,24 @@
         </div>
         <div class="info-grid">
           <div class="info-box">
-            <div class="info-box-label">📅 Дата</div>
+            <div class="info-box-label">🗓 Дата</div>
             <div class="info-box-value" id="ev-date"></div>
           </div>
           <div class="info-box">
-            <div class="info-box-label">⏰ Время</div>
+            <div class="info-box-label">⏱ Время</div>
             <div class="info-box-value" id="ev-time"></div>
           </div>
           <div class="info-box">
-            <div class="info-box-label">👨‍🏫 Преподаватель</div>
+            <div class="info-box-label">🕮 Преподаватель</div>
             <div class="info-box-value" id="ev-teacher"></div>
           </div>
           <div class="info-box">
-            <div class="info-box-label">🚪 Кабинет</div>
+            <div class="info-box-label">𓉞 Кабинет</div>
             <div class="info-box-value" id="ev-room"></div>
           </div>
         </div>
         <div class="info-box-full">
-          <div class="info-box-label">📝 Описание</div>
+          <div class="info-box-label">✎ Описание</div>
           <div class="info-box-value" id="ev-desc"></div>
         </div>
         <button
@@ -3387,7 +3492,7 @@
     <!-- MODAL ДОБАВИТЬ СОБЫТИЕ -->
     <div class="modal-overlay" id="modal-event">
       <div class="modal">
-        <div class="modal-title">➕ Добавить событие</div>
+        <div class="modal-title">⊹ Добавить событие</div>
         <div class="form-group">
           <label>Название</label
           ><input
@@ -3490,24 +3595,24 @@
         </div>
         <div class="info-grid">
           <div class="info-box">
-            <div class="info-box-label">🌍 Гражданство</div>
+            <div class="info-box-label">🌐 Гражданство</div>
             <div class="info-box-value" id="s-citizen"></div>
           </div>
           <div class="info-box">
-            <div class="info-box-label">🎂 Год рождения</div>
+            <div class="info-box-label">♡ Год рождения</div>
             <div class="info-box-value" id="s-birth"></div>
           </div>
           <div class="info-box">
-            <div class="info-box-label">📱 Номер телефона</div>
+            <div class="info-box-label">✆ Номер телефона</div>
             <div class="info-box-value" id="s-phone"></div>
           </div>
           <div class="info-box">
-            <div class="info-box-label">📧 Email</div>
+            <div class="info-box-label">✉ Email</div>
             <div class="info-box-value" id="s-email"></div>
           </div>
         </div>
         <div class="info-box-full">
-          <div class="info-box-label">🏠 Адрес проживания</div>
+          <div class="info-box-label">⚲ Адрес проживания</div>
           <div class="info-box-value" id="s-address"></div>
         </div>
         <button
@@ -3566,34 +3671,34 @@
         </div>
         <div class="info-grid">
           <div class="info-box">
-            <div class="info-box-label">🌍 Гражданство</div>
+            <div class="info-box-label">🌐 Гражданство</div>
             <div class="info-box-value" id="t-citizen"></div>
           </div>
           <div class="info-box">
-            <div class="info-box-label">🎂 Год рождения</div>
+            <div class="info-box-label">♡ Год рождения</div>
             <div class="info-box-value" id="t-birth"></div>
           </div>
           <div class="info-box">
-            <div class="info-box-label">📱 Номер телефона</div>
+            <div class="info-box-label">✆ Номер телефона</div>
             <div class="info-box-value" id="t-phone"></div>
           </div>
           <div class="info-box">
-            <div class="info-box-label">📧 Email</div>
+            <div class="info-box-label">✉ Email</div>
             <div class="info-box-value" id="t-email"></div>
           </div>
         </div>
         <div class="info-grid" style="margin-top: 12px">
           <div class="info-box">
-            <div class="info-box-label">💼 Стаж работы</div>
+            <div class="info-box-label">𖠩 Стаж работы</div>
             <div class="info-box-value" id="t-exp"></div>
           </div>
           <div class="info-box">
-            <div class="info-box-label">📚 Кабинет</div>
+            <div class="info-box-label">𓉞 Кабинет</div>
             <div class="info-box-value" id="t-room"></div>
           </div>
         </div>
         <div class="info-box-full">
-          <div class="info-box-label">📖 Преподаёт предметы</div>
+          <div class="info-box-label">🕮 Преподаёт предметы</div>
           <div class="info-box-value" id="t-subject"></div>
         </div>
         <button
@@ -3826,7 +3931,7 @@
               </div>
               <div class="event-info">
                 <div class="event-name">${ev.title}</div>
-                <div class="event-meta">⏰ ${ev.time} • 🚪 ${ev.room} • 👨‍🏫 ${ev.teacher}</div>
+                <div class="event-meta">⏱ ${ev.time} • 𓉞 ${ev.room} • 🕮 ${ev.teacher}</div>
               </div>
               <span class="badge" style="${ev.type === "exam" ? "background:rgba(255,80,80,0.12);color:#ff8080" : "background:rgba(108,99,255,0.12);color:var(--accent)"}">${ev.type === "exam" ? "Экзамен" : "Мероприятие"}</span>
             </div>
@@ -3843,7 +3948,7 @@
       function showEventInfo(ev) {
         if (!ev) return;
         const isExam = ev.type === "exam";
-        document.getElementById("ev-icon").textContent = isExam ? "📝" : "🎉";
+        document.getElementById("ev-icon").textContent = isExam ? "🗒" : "♡";
         document.getElementById("ev-icon").style.background = isExam
           ? "rgba(255,80,80,0.15)"
           : "rgba(108,99,255,0.15)";
@@ -3909,91 +4014,91 @@
         document.getElementById("new-ev-teacher").value = "";
         document.getElementById("new-ev-room").value = "";
         document.getElementById("new-ev-desc").value = "";
-        alert("✅ Событие добавлено в календарь!");
+        alert("✓ Событие добавлено в календарь!");
       }
 
       // SEARCH
       const searchData = [
         {
-          icon: "👥",
+          icon: "✍︎",
           text: "Абдукаюмов Абубакир",
           sub: "Студент • CS 13-25",
           page: "students",
         },
         {
-          icon: "👥",
+          icon: "✍︎",
           text: "Абдылдаев Атай",
           sub: "Студент • CS 13-25",
           page: "students",
         },
         {
-          icon: "👥",
+          icon: "✍︎",
           text: "Турусбеков Элдос",
           sub: "Студент • CS 13-25",
           page: "students",
         },
         {
-          icon: "👨‍🏫",
+          icon: "🕮",
           text: "Мазекова Н.Ж.",
           sub: "Преподаватель • Кыргыз тили",
           page: "teachers",
         },
         {
-          icon: "👨‍🏫",
+          icon: "🕮",
           text: "Тологон к М.",
           sub: "Преподаватель • История",
           page: "teachers",
         },
         {
-          icon: "👨‍🏫",
+          icon: "🕮",
           text: "Заирбеков Б.",
           sub: "Преподаватель • Веб-разработка",
           page: "teachers",
         },
         {
-          icon: "👨‍🏫",
+          icon: "🕮",
           text: "Моне Р.",
           sub: "Преподаватель • English",
           page: "teachers",
         },
         {
-          icon: "👨‍🏫",
+          icon: "🕮",
           text: "Бактыбаевна А.",
           sub: "Преподаватель • Алгебра",
           page: "teachers",
         },
         {
-          icon: "📚",
+          icon: "🕮",
           text: "Алгебра",
           sub: "Предмет • Бактыбаевна А.",
           page: "schedule",
         },
         {
-          icon: "📚",
+          icon: "🕮",
           text: "Веб-разработка",
           sub: "Предмет • Заирбеков Б.",
           page: "schedule",
         },
         {
-          icon: "📚",
+          icon: "🕮",
           text: "English",
           sub: "Предмет • Моне Р.",
           page: "schedule",
         },
         {
-          icon: "🗓️",
+          icon: "🗒",
           text: "Экзамен по Алгебре",
           sub: "20 мая • 09:00",
           page: "calendar",
         },
         {
-          icon: "🗓️",
+          icon: "🗒",
           text: "День открытых дверей",
           sub: "22 мая • 14:00",
           page: "calendar",
         },
         {
-          icon: "🗓️",
+          icon: "🗒",
           text: "Олимпиада по программированию",
           sub: "28 мая • 09:00",
           page: "calendar",
@@ -4249,7 +4354,7 @@
           lc.includes("hello")
         ) {
           aiReply =
-            "Салам! 👋 Я UniCore AI помощник.\n\nМогу рассказать о:\n📝 Ближайших экзаменах\n🎉 Мероприятиях\n⏰ Дедлайнах\n📅 Расписании\n👨‍🏫 Преподавателях\n\nЧто тебя интересует? 😊";
+            "Салам!  Я UniCore AI помощник.\n\nМогу рассказать о:\n📝 Ближайших экзаменах\n🎉 Мероприятиях\n⏰ Дедлайнах\n📅 Расписании\n👨‍🏫 Преподавателях\n\nЧто тебя интересует? 😊";
         }
 
         if (aiReply) {
@@ -4258,7 +4363,7 @@
             messages.insertAdjacentHTML(
               "beforeend",
               `
-              <div class="msg ai-msg"><div class="msg-av">🤖</div><div class="msg-text">${aiReply.replace(/\n/g, "<br>")}</div></div>`,
+              <div class="msg ai-msg"><div class="msg-av">✧</div><div class="msg-text">${aiReply.replace(/\n/g, "<br>")}</div></div>`,
             );
             messages.scrollTop = messages.scrollHeight;
           }, 600);
@@ -4268,7 +4373,7 @@
 
         const typing = document.createElement("div");
         typing.className = "msg ai-msg";
-        typing.innerHTML = `<div class="msg-av">🤖</div><div style="display:flex;gap:4px;padding:10px 14px;background:rgba(108,99,255,0.08);border-radius:12px;align-items:center;"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent);animation:bounce 1.2s infinite;display:block"></span><span style="width:6px;height:6px;border-radius:50%;background:var(--accent);animation:bounce 1.2s 0.2s infinite;display:block"></span><span style="width:6px;height:6px;border-radius:50%;background:var(--accent);animation:bounce 1.2s 0.4s infinite;display:block"></span></div>`;
+        typing.innerHTML = `<div class="msg-av">✧</div><div style="display:flex;gap:4px;padding:10px 14px;background:rgba(108,99,255,0.08);border-radius:12px;align-items:center;"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent);animation:bounce 1.2s infinite;display:block"></span><span style="width:6px;height:6px;border-radius:50%;background:var(--accent);animation:bounce 1.2s 0.2s infinite;display:block"></span><span style="width:6px;height:6px;border-radius:50%;background:var(--accent);animation:bounce 1.2s 0.4s infinite;display:block"></span></div>`;
         messages.appendChild(typing);
         messages.scrollTop = messages.scrollHeight;
         try {
@@ -4281,13 +4386,13 @@
           typing.remove();
           messages.insertAdjacentHTML(
             "beforeend",
-            `<div class="msg ai-msg"><div class="msg-av">🤖</div><div class="msg-text">${data.reply.replace(/\n/g, "<br>")}</div></div>`,
+            `<div class="msg ai-msg"><div class="msg-av">✧</div><div class="msg-text">${data.reply.replace(/\n/g, "<br>")}</div></div>`,
           );
         } catch (e) {
           typing.remove();
           messages.insertAdjacentHTML(
             "beforeend",
-            `<div class="msg ai-msg"><div class="msg-av">🤖</div><div class="msg-text">Извини, произошла ошибка. Попробуй ещё раз.</div></div>`,
+            `<div class="msg ai-msg"><div class="msg-av">✧</div><div class="msg-text">Извини, произошла ошибка. Попробуй ещё раз.</div></div>`,
           );
         }
         messages.scrollTop = messages.scrollHeight;
