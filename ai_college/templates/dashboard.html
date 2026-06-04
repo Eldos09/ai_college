@@ -141,7 +141,6 @@
       .logout-btn:hover {
         color: #ff6b6b;
       }
-
       .topbar {
         position: fixed;
         top: 0;
@@ -345,7 +344,6 @@
       .notif-wrap {
         position: relative;
       }
-
       .main {
         margin-left: 240px;
         flex: 1;
@@ -631,7 +629,7 @@
       }
       .msg.user-msg .msg-text {
         background: var(--accent);
-        border-bottom-right-radius: 4px;
+        border-bottom-right-radius: 8px;
       }
       .chat-input-area {
         padding: 16px 24px;
@@ -698,7 +696,7 @@
       }
       .btn-add {
         padding: 9px 18px;
-        background: rgba(108, 99, 255, 0.12);
+        background: rgba(13, 0, 255, 0.12);
         border: 1px solid rgba(108, 99, 255, 0.2);
         border-radius: 8px;
         color: var(--accent);
@@ -709,7 +707,7 @@
         font-family: "Inter", sans-serif;
       }
       .btn-add:hover {
-        background: rgba(108, 99, 255, 0.2);
+        background: rgba(101, 45, 45, 0.2);
       }
       .modal-overlay {
         display: none;
@@ -813,7 +811,7 @@
         font-weight: 600;
       }
       .info-box-full {
-        background: rgba(108, 99, 255, 0.08);
+        background: rgb(107, 99, 255);
         border: 1px solid rgba(108, 99, 255, 0.15);
         border-radius: 12px;
         padding: 14px;
@@ -825,8 +823,6 @@
       .clickable-row:hover td {
         background: rgba(108, 99, 255, 0.05) !important;
       }
-
-      /* STATS */
       .bar-wrap {
         display: flex;
         align-items: flex-end;
@@ -915,7 +911,6 @@
         font-size: 12px;
         font-weight: 800;
       }
-
       @keyframes countUp {
         from {
           opacity: 0;
@@ -929,8 +924,6 @@
       .stat-card-num {
         animation: countUp 0.5s ease both;
       }
-
-      /* CALENDAR */
       .cal-grid {
         display: grid;
         grid-template-columns: repeat(7, 1fr);
@@ -1049,8 +1042,6 @@
         height: 12px;
         border-radius: 3px;
       }
-
-      /* EVENT LIST */
       .event-card {
         background: var(--card);
         border: 1px solid var(--border);
@@ -1099,6 +1090,70 @@
         font-size: 12px;
         color: var(--muted);
       }
+
+      /* CONFIRM MODAL */
+      .confirm-icon-wrap {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 32px;
+        position: relative;
+      }
+      .confirm-icon-wrap::before {
+        content: "";
+        position: absolute;
+        inset: -4px;
+        border-radius: 50%;
+        opacity: 0.3;
+        animation: pulseRing 2s ease-in-out infinite;
+      }
+      @keyframes pulseRing {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 0.3;
+        }
+        50% {
+          transform: scale(1.1);
+          opacity: 0.1;
+        }
+      }
+      .confirm-icon-wrap.danger {
+        background: rgba(255, 80, 80, 0.12);
+        border: 2px solid rgba(255, 80, 80, 0.3);
+      }
+      .confirm-icon-wrap.danger::before {
+        background: rgba(255, 80, 80, 0.2);
+      }
+      .btn-danger {
+        flex: 1;
+        padding: 12px;
+        background: linear-gradient(135deg, #ff6b6b, #ff4444);
+        border: none;
+        border-radius: 10px;
+        color: #fff;
+        font-weight: 700;
+        cursor: pointer;
+        font-size: 14px;
+        font-family: "Inter", sans-serif;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        box-shadow: 0 4px 15px rgba(255, 80, 80, 0.3);
+      }
+      .btn-danger:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(255, 80, 80, 0.4);
+      }
+      .btn-danger:active {
+        transform: translateY(0);
+      }
     </style>
   </head>
   <body>
@@ -1110,7 +1165,6 @@
       <nav class="sidebar-menu">
         <div class="menu-label">Главное</div>
         <a class="menu-item active" onclick="showPage('home', this)"
-<<<<<<< HEAD
           ><span class="menu-icon">🏠︎</span> Главная</a
         >
         <a class="menu-item" onclick="showPage('schedule', this)"
@@ -1141,38 +1195,6 @@
         <div class="menu-label" style="margin-top: 12px">AI</div>
         <a class="menu-item" onclick="showPage('ai', this)"
           ><span class="menu-icon">✧</span> AI Помощник</a
-=======
-          ><span class="menu-icon"></span> Главная</a
-        >
-        <a class="menu-item" onclick="showPage('schedule', this)"
-          ><span class="menu-icon"></span> Расписание</a
-        >
-        <a class="menu-item" onclick="showPage('homework', this)"
-          ><span class="menu-icon"></span> Домашние задания</a
-        >
-        <a class="menu-item" onclick="showPage('calendar', this)"
-          ><span class="menu-icon"></span> Календарь</a
-        >
-        <div class="menu-label" style="margin-top: 12px">Люди</div>
-        <a class="menu-item" onclick="showPage('students', this)"
-          ><span class="menu-icon"></span> Студенты</a
-        >
-        <a class="menu-item" onclick="showPage('teachers', this)"
-          ><span class="menu-icon"></span> Преподаватели</a
-        >
-        <a class="menu-item" onclick="showPage('attendance', this)"
-          ><span class="menu-icon"></span> Посещаемость</a
-        >
-        <a class="menu-item" onclick="showPage('stats', this)"
-          ><span class="menu-icon"></span> Статистика</a
-        >
-        <a class="menu-item" onclick="showPage('groupchat', this)"
-          ><span class="menu-icon"></span> Чат группы</a
-        >
-        <div class="menu-label" style="margin-top: 12px">AI</div>
-        <a class="menu-item" onclick="showPage('ai', this)"
-          ><span class="menu-icon"></span> AI Помощник</a
->>>>>>> ad9cd18d68d95cd4afc3e19fade12aecd351fd35
         >
       </nav>
       <div class="sidebar-user">
@@ -1386,8 +1408,8 @@
                       flex-shrink: 0;
                       display: block;
                     "
-                  ></span>
-                  <span style="font-size: 13px; font-weight: 600"
+                  ></span
+                  ><span style="font-size: 13px; font-weight: 600"
                     >Экзамен по Алгебре</span
                   >
                 </div>
@@ -1420,8 +1442,8 @@
                       flex-shrink: 0;
                       display: block;
                     "
-                  ></span>
-                  <span style="font-size: 13px; font-weight: 600"
+                  ></span
+                  ><span style="font-size: 13px; font-weight: 600"
                     >День открытых дверей</span
                   >
                 </div>
@@ -1454,8 +1476,8 @@
                       flex-shrink: 0;
                       display: block;
                     "
-                  ></span>
-                  <span style="font-size: 13px; font-weight: 600"
+                  ></span
+                  ><span style="font-size: 13px; font-weight: 600"
                     >Экзамен по English</span
                   >
                 </div>
@@ -1484,8 +1506,8 @@
                       flex-shrink: 0;
                       display: block;
                     "
-                  ></span>
-                  <span style="font-size: 13px; font-weight: 600"
+                  ></span
+                  ><span style="font-size: 13px; font-weight: 600"
                     >Олимпиада по программированию</span
                   >
                 </div>
@@ -1500,141 +1522,80 @@
 
       <!-- SCHEDULE -->
       <div class="page" id="page-schedule">
-        <div class="page-header">
-          <div class="page-title">🗒 Расписание уроков</div>
-          <div class="page-sub">Расписание на неделю — группа CS 13-25</div>
+        <div
+          class="page-header"
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+          "
+        >
+          <div>
+            <div class="page-title">🗒 Расписание</div>
+            <div class="page-sub">Группа CS 13-25 — Salymbekov University</div>
+          </div>
         </div>
+        {% set days = ['понедельник', 'вторник', 'среда', 'четверг', 'пятница']
+        %} {% set day_names = ['Понедельник', 'Вторник', 'Среда', 'Четверг',
+        'Пятница'] %}
         <div class="schedule-grid">
+          {% for i in range(5) %}
           <div class="day-card">
-            <div class="day-header">Понедельник</div>
-            <div class="lesson">
-              <div class="lesson-time">09:00 - 10:20</div>
-              <div class="lesson-name">История</div>
-              <div class="lesson-info">Тологон к М. • Каб. 102</div>
+            <div
+              class="day-header"
+              style="
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+              "
+            >
+              {{ day_names[i] }}
+              <button
+                onclick="openAddLesson('{{ days[i] }}')"
+                style="
+                  background: rgba(108, 99, 255, 0.2);
+                  border: none;
+                  color: var(--accent);
+                  padding: 3px 8px;
+                  border-radius: 6px;
+                  cursor: pointer;
+                  font-size: 11px;
+                "
+              >
+                + Урок
+              </button>
             </div>
-            <div class="lesson">
-              <div class="lesson-time">10:30 - 11:50</div>
-              <div class="lesson-name">ЧиО</div>
-              <div class="lesson-info">Тологон к М. • Каб. 102</div>
+            {% for lesson in schedule %} {% if lesson.day == days[i] %}
+            <div class="lesson" style="position: relative">
+              <div class="lesson-time">
+                {{ lesson.time_start }} - {{ lesson.time_end }}
+              </div>
+              <div class="lesson-name">{{ lesson.subject }}</div>
+              <div class="lesson-info">
+                {{ lesson.teacher }} • {{ lesson.room }}
+              </div>
+              <button
+                onclick="deleteLesson({{ lesson.id }})"
+                style="
+                  position: absolute;
+                  top: 8px;
+                  right: 8px;
+                  background: rgba(255, 80, 80, 0.1);
+                  border: none;
+                  color: #ff8080;
+                  width: 20px;
+                  height: 20px;
+                  border-radius: 4px;
+                  cursor: pointer;
+                  font-size: 10px;
+                "
+              >
+                ✕
+              </button>
             </div>
-            <div class="lesson">
-              <div class="lesson-time">12:00 - 13:20</div>
-              <div class="lesson-name">Веб-разработка</div>
-              <div class="lesson-info">Заирбеков Б. • Чит.зал</div>
-            </div>
-            <div class="lesson">
-              <div class="lesson-time">14:00 - 15:20</div>
-              <div class="lesson-name">Математика для вычислений</div>
-              <div class="lesson-info">Кошуев А.Ж. • Каб. 202</div>
-            </div>
-            <div class="lesson">
-              <div class="lesson-time">15:30 - 16:50</div>
-              <div class="lesson-name">Кыргыз тили</div>
-              <div class="lesson-info">Мазекова Н.Ж. • Каб. 302</div>
-            </div>
+            {% endif %} {% endfor %}
           </div>
-          <div class="day-card">
-            <div class="day-header">Вторник</div>
-            <div class="lesson">
-              <div class="lesson-time">09:00 - 10:20</div>
-              <div class="lesson-name">Адабият</div>
-              <div class="lesson-info">Мазекова Н.Ж. • Каб. 302</div>
-            </div>
-            <div class="lesson">
-              <div class="lesson-time">10:30 - 11:50</div>
-              <div class="lesson-name">Алгебра</div>
-              <div class="lesson-info">Бактыбаевна А. • Каб. 102</div>
-            </div>
-            <div class="lesson">
-              <div class="lesson-time">12:00 - 13:20</div>
-              <div class="lesson-name">Проектная работа</div>
-              <div class="lesson-info"></div>
-            </div>
-            <div class="lesson">
-              <div class="lesson-time">14:00 - 15:20</div>
-              <div class="lesson-name">English</div>
-              <div class="lesson-info">Моне Р. • Каб. 101</div>
-            </div>
-          </div>
-          <div class="day-card">
-            <div class="day-header">Среда</div>
-            <div class="lesson">
-              <div class="lesson-time">09:00 - 10:20</div>
-              <div class="lesson-name">Химия</div>
-              <div class="lesson-info">Макешова А.Д. • Каб. 102</div>
-            </div>
-            <div class="lesson">
-              <div class="lesson-time">10:30 - 11:50</div>
-              <div class="lesson-name">Биология</div>
-              <div class="lesson-info">Макешова А.Д. • Каб. 102</div>
-            </div>
-            <div class="lesson">
-              <div class="lesson-time">12:00 - 13:20</div>
-              <div class="lesson-name">Веб-разработка</div>
-              <div class="lesson-info">Заирбеков Б. • Каб. 102</div>
-            </div>
-            <div class="lesson">
-              <div class="lesson-time">14:30 - 15:20</div>
-              <div class="lesson-name">Геометрия</div>
-              <div class="lesson-info">Заирбеков Б. • Каб. 102</div>
-            </div>
-            <div class="lesson">
-              <div class="lesson-time">15:30 - 16:50</div>
-              <div class="lesson-name">English</div>
-              <div class="lesson-info">Моне Р. • Каб. 101</div>
-            </div>
-          </div>
-          <div class="day-card">
-            <div class="day-header">Четверг</div>
-            <div class="lesson">
-              <div class="lesson-time">09:00 - 10:20</div>
-              <div class="lesson-name">ДПМ</div>
-              <div class="lesson-info">Келдибеков Э. • Каб. 302</div>
-            </div>
-            <div class="lesson">
-              <div class="lesson-time">10:30 - 11:50</div>
-              <div class="lesson-name">Веб-разработка</div>
-              <div class="lesson-info">Заирбеков Б. • Каб. 102</div>
-            </div>
-            <div class="lesson">
-              <div class="lesson-time">12:00 - 13:20</div>
-              <div class="lesson-name">English</div>
-              <div class="lesson-info">Моне Р. • Каб. 101</div>
-            </div>
-            <div class="lesson">
-              <div class="lesson-time">14:00 - 15:20</div>
-              <div class="lesson-name">Физкультура</div>
-              <div class="lesson-info">Келдибеков Э. • Каб. 302</div>
-            </div>
-          </div>
-          <div class="day-card">
-            <div class="day-header">Пятница</div>
-            <div class="lesson">
-              <div class="lesson-time">09:00 - 10:20</div>
-              <div class="lesson-name">Проектная работа</div>
-              <div class="lesson-info"></div>
-            </div>
-            <div class="lesson">
-              <div class="lesson-time">10:30 - 11:50</div>
-              <div class="lesson-name">Астрономия</div>
-              <div class="lesson-info">Кошуев А.Ж. • Каб. 102</div>
-            </div>
-            <div class="lesson">
-              <div class="lesson-time">12:00 - 13:20</div>
-              <div class="lesson-name">Физика</div>
-              <div class="lesson-info">Кошуев А.Ж. • Каб. 102</div>
-            </div>
-            <div class="lesson">
-              <div class="lesson-time">14:00 - 15:20</div>
-              <div class="lesson-name">English</div>
-              <div class="lesson-info">Моне Р. • Каб. 101</div>
-            </div>
-            <div class="lesson">
-              <div class="lesson-time">15:30 - 16:50</div>
-              <div class="lesson-name">English</div>
-              <div class="lesson-info">Моне Р. • Каб. 101</div>
-            </div>
-          </div>
+          {% endfor %}
         </div>
       </div>
 
@@ -1650,62 +1611,52 @@
         >
           <div>
             <div class="page-title">🗐 Домашние задания</div>
-            <div class="page-sub">Актуальные задания группы CS 13-25</div>
+            <div class="page-sub">Текущие задания группы CS 13-25</div>
           </div>
           <button
             class="btn-add"
             onclick="document.getElementById('modal-hw').classList.add('open')"
           >
-            + Добавить
+            + Добавить задание
           </button>
         </div>
         <div id="hw-list">
-          <div class="hw-card">
+          {% for h in homework %}
+          <div class="hw-card" id="hw-{{ h.id }}">
             <div>
-              <div class="hw-subject">Алгебра</div>
-              <div class="hw-title">Задачи стр.87 №5-12 — Бактыбаевна А.</div>
-              <div class="hw-deadline">⏱ Дедлайн: Среда</div>
+              <div class="hw-subject">{{ h.subject }}</div>
+              <div class="hw-title">{{ h.title }}</div>
+              <div class="hw-deadline">⏰ Дедлайн: {{ h.deadline }}</div>
             </div>
-            <span class="badge badge-red">Срочно</span>
-          </div>
-          <div class="hw-card">
-            <div>
-              <div class="hw-subject">English</div>
-              <div class="hw-title">
-                Эссе на тему "Technology in our life" — Моне Р.
-              </div>
-              <div class="hw-deadline">⏱ Дедлайн: Завтра</div>
+            <div
+              style="
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+                align-items: flex-end;
+              "
+            >
+              <span
+                class="badge {% if h.status == 'Сдано' %}badge-green{% elif h.status == 'Срочно' %}badge-red{% else %}badge-yellow{% endif %}"
+                >{{ h.status }}</span
+              >
+              <button
+                onclick="deleteHomework({{ h.id }})"
+                style="
+                  background: rgba(255, 80, 80, 0.1);
+                  border: 1px solid rgba(255, 80, 80, 0.2);
+                  color: #ff8080;
+                  padding: 3px 10px;
+                  border-radius: 6px;
+                  cursor: pointer;
+                  font-size: 11px;
+                "
+              >
+                Удалить
+              </button>
             </div>
-            <span class="badge badge-red">Срочно</span>
           </div>
-          <div class="hw-card">
-            <div>
-              <div class="hw-subject">Веб-разработка</div>
-              <div class="hw-title">
-                Сделать адаптивную страницу на HTML/CSS — Заирбеков Б.
-              </div>
-              <div class="hw-deadline">⏱ Дедлайн: Четверг</div>
-            </div>
-            <span class="badge badge-yellow">В процессе</span>
-          </div>
-          <div class="hw-card">
-            <div>
-              <div class="hw-subject">История</div>
-              <div class="hw-title">
-                Реферат: История Кыргызстана XX века — Тологон к М.
-              </div>
-              <div class="hw-deadline">⏱ Дедлайн: Пятница</div>
-            </div>
-            <span class="badge badge-yellow">В процессе</span>
-          </div>
-          <div class="hw-card">
-            <div>
-              <div class="hw-subject">ЧиО</div>
-              <div class="hw-title">Конспект главы 3 — Тологон к М.</div>
-              <div class="hw-deadline">⏱ Сдано</div>
-            </div>
-            <span class="badge badge-green">Сдано</span>
-          </div>
+          {% endfor %}
         </div>
       </div>
 
@@ -1732,7 +1683,6 @@
             + Добавить событие
           </button>
         </div>
-
         <div class="legend">
           <div class="legend-item">
             <div class="legend-dot" style="background: #ff8080"></div>
@@ -1743,7 +1693,6 @@
             Мероприятие
           </div>
         </div>
-
         <div style="display: grid; grid-template-columns: 1fr 320px; gap: 24px">
           <div>
             <div class="cal-nav">
@@ -1761,7 +1710,6 @@
               <div class="cal-day-name">Вс</div>
             </div>
           </div>
-
           <div>
             <div class="table-card" style="margin-bottom: 16px">
               <div class="table-header">
@@ -1778,16 +1726,35 @@
 
       <!-- STUDENTS -->
       <div class="page" id="page-students">
-        <div class="page-header">
-          <div class="page-title">𓂃✍︎ Список студентов</div>
-          <div class="page-sub">
-            Нажми на имя студента чтобы увидеть профиль
+        <div
+          class="page-header"
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+          "
+        >
+          <div>
+            <div class="page-title">✍︎ Список студентов</div>
+            <div class="page-sub">
+              Нажми на имя студента чтобы увидеть профиль
+            </div>
           </div>
+          <button
+            class="btn-add"
+            onclick="
+              document.getElementById('modal-add-student').classList.add('open')
+            "
+          >
+            + Добавить студента
+          </button>
         </div>
         <div class="table-card">
           <div class="table-header">
             <div class="table-title">CS 13-25</div>
-            <span class="badge badge-blue">18 студентов</span>
+            <span class="badge badge-blue"
+              >{{ students|length }} студентов</span
+            >
           </div>
           <table>
             <thead>
@@ -1798,427 +1765,44 @@
                 <th>Курс</th>
                 <th>Email</th>
                 <th>Статус</th>
+                <th></th>
               </tr>
             </thead>
-            <tbody>
+            <tbody id="students-tbody">
+              {% for s in students %}
               <tr
                 class="clickable-row"
-                onclick="
-                  showStudent(
-                    'Абдукаюмов Абубакир',
-                    'CS 13-25',
-                    '1',
-                    'abubakir@su.edu.kg',
-                    'Кыргызстан',
-                    '2008',
-                    '+996 700 100 001',
-                    'Бишкек, ул. Манаса 45',
-                  )
-                "
+                onclick="showStudent({{ s.id }}, '{{ s.name }}', '{{ s.group }}', '{{ s.course }}', '{{ s.email }}', '{{ s.citizen }}', '{{ s.birth }}', '{{ s.phone }}', '{{ s.address }}', '{{ s.status }}')"
               >
-                <td>1</td>
-                <td>Абдукаюмов Абубакир</td>
-                <td>CS 13-25</td>
-                <td>1</td>
-                <td>abubakir@su.edu.kg</td>
-                <td><span class="badge badge-green">Учится</span></td>
+                <td>{{ loop.index }}</td>
+                <td>{{ s.name }}</td>
+                <td>{{ s.group }}</td>
+                <td>{{ s.course }}</td>
+                <td>{{ s.email }}</td>
+                <td>
+                  <span
+                    class="badge {% if s.status == 'Учится' %}badge-green{% elif s.status == 'Отчисление' %}badge-red{% else %}badge-yellow{% endif %}"
+                    >{{ s.status }}</span
+                  >
+                </td>
+                <td>
+                  <button
+                    onclick="event.stopPropagation(); deleteStudent({{ s.id }})"
+                    style="
+                      background: rgba(255, 80, 80, 0.1);
+                      border: 1px solid rgba(255, 80, 80, 0.2);
+                      color: #ff8080;
+                      padding: 4px 10px;
+                      border-radius: 6px;
+                      cursor: pointer;
+                      font-size: 11px;
+                    "
+                  >
+                    Удалить
+                  </button>
+                </td>
               </tr>
-              <tr
-                class="clickable-row"
-                onclick="
-                  showStudent(
-                    'Абдылдаев Атай',
-                    'CS 13-25',
-                    '1',
-                    'vaauukajf@gmail.com',
-                    'Кыргызстан',
-                    '04.06.2010',
-                    '+996 700 323 845',
-                    'Бишкек,Джал ул. Чуй 12',
-                  )
-                "
-              >
-                <td>2</td>
-                <td>Абдылдаев Атай</td>
-                <td>CS 13-25</td>
-                <td>1</td>
-                <td>vaauukajf@gmail.com</td>
-                <td><span class="badge badge-green">Учится</span></td>
-              </tr>
-              <tr
-                class="clickable-row"
-                onclick="
-                  showStudent(
-                    'Абсаламов Марсел',
-                    'CS 13-25',
-                    '1',
-                    'absalamov.marsel@mail.ru',
-                    'Кыргызстан',
-                    '10.09.2009 ',
-                    '+996 703 666 909',
-                    'Бишкек, Филармония',
-                  )
-                "
-              >
-                <td>3</td>
-                <td>Абсаламов Марсел</td>
-                <td>CS 13-25</td>
-                <td>1</td>
-                <td>absalamov.marsel@mail.ru</td>
-                <td><span class="badge badge-green">Учится</span></td>
-              </tr>
-              <tr
-                class="clickable-row"
-                onclick="
-                  showStudent(
-                    'Азаматов Рамазан',
-                    'CS 13-25',
-                    '1',
-                    'ramazan@su.edu.kg',
-                    'Кыргызстан',
-                    '2009',
-                    '+996 700 100 004',
-                    'Бишкек, ул. Юнусалиева 5',
-                  )
-                "
-              >
-                <td>4</td>
-                <td>Азаматов Рамазан</td>
-                <td>CS 13-25</td>
-                <td>1</td>
-                <td>ramazan@su.edu.kg</td>
-                <td><span class="badge badge-green">Учится</span></td>
-              </tr>
-              <tr
-                class="clickable-row"
-                onclick="
-                  showStudent(
-                    'Акбаралиев Маруф',
-                    'CS 13-25',
-                    '1',
-                    'marufakbaraliev21@gmail.com',
-                    'Кыргызстан',
-                    '31.01.2009',
-                    '+996 500 725 263',
-                    'Бишкек, Рухий Мурас',
-                  )
-                "
-              >
-                <td>5</td>
-                <td>Акбаралиев Маруф</td>
-                <td>CS 13-25</td>
-                <td>1</td>
-                <td>marufakbaraliev21@gmail.com</td>
-                <td><span class="badge badge-green">Учится</span></td>
-              </tr>
-              <tr
-                class="clickable-row"
-                onclick="
-                  showStudent(
-                    'Анарбеков Акылбек',
-                    'CS 13-25',
-                    '1',
-                    'aanarbekov888@gmail.com',
-                    'Кыргызстан',
-                    '06.05.2009',
-                    '+996 703 014 242',
-                    'Бишкек, Село Кок-Джар(панорама)',
-                  )
-                "
-              >
-                <td>6</td>
-                <td>Анарбеков Акылбек</td>
-                <td>CS 13-25</td>
-                <td>1</td>
-                <td>aanarbekov888@gmail.com</td>
-                <td><span class="badge badge-green">Учится</span></td>
-              </tr>
-              <tr
-                class="clickable-row"
-                onclick="
-                  showStudent(
-                    'Асанбекова Үмүтай',
-                    'CS 13-25',
-                    '1',
-                    'umutajasanbekova@gmail.com',
-                    'Кыргызстан',
-                    '20.02.2010',
-                    '+996 501 100 220',
-                    'Бишкек, ул. аэрофлот 97',
-                  )
-                "
-              >
-                <td>7</td>
-                <td>Асанбекова Үмүтай</td>
-                <td>CS 13-25</td>
-                <td>1</td>
-                <td>umutajasanbekova@gmail.com</td>
-                <td><span class="badge badge-red">Отчисление</span></td>
-              </tr>
-              <tr
-                class="clickable-row"
-                onclick="
-                  showStudent(
-                    'Бейшенбеков Эмир',
-                    'CS 13-25',
-                    '1',
-                    'kntbkvch2705@gmail.com',
-                    'Кыргызстан',
-                    '27.05.2009',
-                    '+996 995 998 050',
-                    'Бишкек, Исакеева 18/1',
-                  )
-                "
-              >
-                <td>8</td>
-                <td>Бейшенбеков Эмир</td>
-                <td>CS 13-25</td>
-                <td>1</td>
-                <td>kntbkvch2705@gmail.com</td>
-                <td><span class="badge badge-green">Учится</span></td>
-              </tr>
-              <tr
-                class="clickable-row"
-                onclick="
-                  showStudent(
-                    'Джолдасбеков Нурсултан',
-                    'CS 13-25',
-                    '1',
-                    'nursultan@su.edu.kg',
-                    'Кыргызстан',
-                    '2009',
-                    '+996 700 100 009',
-                    'Кант, ул. Центральная 2',
-                  )
-                "
-              >
-                <td>9</td>
-                <td>Джолдасбеков Нурсултан</td>
-                <td>CS 13-25</td>
-                <td>1</td>
-                <td>nursultan@su.edu.kg</td>
-                <td><span class="badge badge-green">Учится</span></td>
-              </tr>
-              <tr
-                class="clickable-row"
-                onclick="
-                  showStudent(
-                    'Ишенбеков Эльдар',
-                    'CS 13-25',
-                    '1',
-                    'eldar@su.edu.kg',
-                    'Кыргызстан',
-                    '2009',
-                    '+996 700 100 010',
-                    'Бишкек, ул. Ахунбаева 77',
-                  )
-                "
-              >
-                <td>10</td>
-                <td>Ишенбеков Эльдар</td>
-                <td>CS 13-25</td>
-                <td>1</td>
-                <td>eldar@su.edu.kg</td>
-                <td><span class="badge badge-green">Учится</span></td>
-              </tr>
-              <tr
-                class="clickable-row"
-                onclick="
-                  showStudent(
-                    'Каныбеков Барсбек',
-                    'CS 13-25',
-                    '1',
-                    'barsbek@su.edu.kg',
-                    'Кыргызстан',
-                    '2009',
-                    '+996 700 100 011',
-                    'Бишкек, ул. Горького 15',
-                  )
-                "
-              >
-                <td>11</td>
-                <td>Каныбеков Барсбек</td>
-                <td>CS 13-25</td>
-                <td>1</td>
-                <td>barsbek@su.edu.kg</td>
-                <td><span class="badge badge-green">Учится</span></td>
-              </tr>
-              <tr
-                class="clickable-row"
-                onclick="
-                  showStudent(
-                    'Каниетов Элдар',
-                    'CS 13-25',
-                    '1',
-                    'eldarkanietov@gmail.com',
-                    'Кыргызстан',
-                    '21.07.2009',
-                    '+996 997 998 063 ',
-                    'Бишкек,Ул Кырман 101/3',
-                  )
-                "
-              >
-                <td>2</td>
-                <td>Каниетов Элдар</td>
-                <td>CS 13-25</td>
-                <td>1</td>
-                <td>eldarkanietov @gmail.com</td>
-                <td><span class="badge badge-green">Учится</span></td>
-              </tr>
-              <tr
-                class="clickable-row"
-                onclick="
-                  showStudent(
-                    'Койлубаев Билал',
-                    'CS 13-25',
-                    '1',
-                    'denlove.32.09@gmail.com',
-                    'Кыргызстан',
-                    '2010',
-                    '+996 509 776 644',
-                    'Бишкек, Красный строитель #32',
-                  )
-                "
-              >
-                <td>12</td>
-                <td>Койлубаев Билал</td>
-                <td>CS 13-25</td>
-                <td>1</td>
-                <td>denlove.32.09@gmail.com</td>
-                <td><span class="badge badge-green">Учится</span></td>
-              </tr>
-              <tr
-                class="clickable-row"
-                onclick="
-                  showStudent(
-                    'Кулмамбетов Нурдин',
-                    'CS 13-25',
-                    '1',
-                    'nurdin@su.edu.kg',
-                    'Кыргызстан',
-                    '2009',
-                    '+996 700 100 013',
-                    'Бишкек, ул. Фрунзе 88',
-                  )
-                "
-              >
-                <td>13</td>
-                <td>Кулмамбетов Нурдин</td>
-                <td>CS 13-25</td>
-                <td>1</td>
-                <td>nurdin@su.edu.kg</td>
-                <td><span class="badge badge-green">Учится</span></td>
-              </tr>
-              <tr
-                class="clickable-row"
-                onclick="
-                  showStudent(
-                    'Орозбаев Оомат',
-                    'CS 13-25',
-                    '1',
-                    'oomat@su.edu.kg',
-                    'Кыргызстан',
-                    '2009',
-                    '+996 700 100 014',
-                    'Бишкек, ул. Московская 22',
-                  )
-                "
-              >
-                <td>14</td>
-                <td>Орозбаев Оомат</td>
-                <td>CS 13-25</td>
-                <td>1</td>
-                <td>oomat@su.edu.kg</td>
-                <td><span class="badge badge-green">Учится</span></td>
-              </tr>
-              <tr
-                class="clickable-row"
-                onclick="
-                  showStudent(
-                    'Сапаркулова Айназик',
-                    'CS 13-25',
-                    '1',
-                    'ainazik@su.edu.kg',
-                    'Кыргызстан',
-                    '2009',
-                    '+996 700 100 015',
-                    'Бишкек, ул. Панфилова 55',
-                  )
-                "
-              >
-                <td>15</td>
-                <td>Сапаркулова Айназик</td>
-                <td>CS 13-25</td>
-                <td>1</td>
-                <td>ainazik@su.edu.kg</td>
-                <td><span class="badge badge-green">Учится</span></td>
-              </tr>
-              <tr
-                class="clickable-row"
-                onclick="
-                  showStudent(
-                    'Шукурбекова Сезим',
-                    'CS 13-25',
-                    '1',
-                    'sezim@su.edu.kg',
-                    'Кыргызстан',
-                    '12.06.2009',
-                    '+996 500 271 313',
-                    'Бишкек, Ак Ордо 2',
-                  )
-                "
-              >
-                <td>16</td>
-                <td>Шукурбекова Сезим</td>
-                <td>CS 13-25</td>
-                <td>1</td>
-                <td>sezim@su.edu.kg</td>
-                <td><span class="badge badge-green">Учится</span></td>
-              </tr>
-              <tr
-                class="clickable-row"
-                onclick="
-                  showStudent(
-                    'Турусбеков Элдос',
-                    'CS 13-25',
-                    '1',
-                    'eldos@su.edu.kg',
-                    'Кыргызстан',
-                    '2009',
-                    '+996 700 100 017',
-                    'Бишкек, ул. Салымбекова 1',
-                  )
-                "
-              >
-                <td>17</td>
-                <td>Турусбеков Элдос</td>
-                <td>CS 13-25</td>
-                <td>1</td>
-                <td>eldos@su.edu.kg</td>
-                <td><span class="badge badge-green">Учится</span></td>
-              </tr>
-              <tr
-                class="clickable-row"
-                onclick="
-                  showStudent(
-                    'Томаев Марат',
-                    'CS 13-25',
-                    '1',
-                    'marat@su.edu.kg',
-                    'Кыргызстан',
-                    '2009',
-                    '+996 700 100 018',
-                    'Бишкек, мкр. Тунгуч 14',
-                  )
-                "
-              >
-                <td>18</td>
-                <td>Томаев Марат</td>
-                <td>CS 13-25</td>
-                <td>1</td>
-                <td>marat@su.edu.kg</td>
-                <td><span class="badge badge-green">Учится</span></td>
-              </tr>
+              {% endfor %}
             </tbody>
           </table>
         </div>
@@ -2226,11 +1810,28 @@
 
       <!-- TEACHERS -->
       <div class="page" id="page-teachers">
-        <div class="page-header">
-          <div class="page-title">🕮 Преподаватели</div>
-          <div class="page-sub">
-            Нажми на имя преподавателя чтобы увидеть профиль
+        <div
+          class="page-header"
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+          "
+        >
+          <div>
+            <div class="page-title">🕮 Преподаватели</div>
+            <div class="page-sub">
+              Нажми на имя преподавателя чтобы увидеть профиль
+            </div>
           </div>
+          <button
+            class="btn-add"
+            onclick="
+              document.getElementById('modal-add-teacher').classList.add('open')
+            "
+          >
+            + Добавить преподавателя
+          </button>
         </div>
         <div class="table-card">
           <div class="table-header">
@@ -2244,177 +1845,43 @@
                 <th>Кабинет</th>
                 <th>Email</th>
                 <th>Статус</th>
+                <th></th>
               </tr>
             </thead>
-            <tbody>
+            <tbody id="teachers-tbody">
+              {% for t in teachers %}
               <tr
                 class="clickable-row"
-                onclick="
-                  showTeacher(
-                    'Мазекова Н.Ж.',
-                    'Кыргыз тили, Адабият',
-                    '302',
-                    'mazekova@su.edu.kg',
-                    'Кыргызстан',
-                    '1978',
-                    '+996 700 200 001',
-                    '15 лет',
-                  )
-                "
+                onclick="showTeacher({{ t.id }}, '{{ t.name }}', '{{ t.subjects }}', '{{ t.room }}', '{{ t.email }}', '{{ t.citizen }}', '{{ t.birth }}', '{{ t.phone }}', '{{ t.experience }}', '{{ t.status }}')"
               >
-                <td>Мазекова Н.Ж.</td>
-                <td>Кыргыз тили, Адабият</td>
-                <td>302</td>
-                <td>mazekova@su.edu.kg</td>
-                <td><span class="badge badge-green">Активен</span></td>
+                <td>{{ t.name }}</td>
+                <td>{{ t.subjects }}</td>
+                <td>{{ t.room }}</td>
+                <td>{{ t.email }}</td>
+                <td>
+                  <span
+                    class="badge {% if t.status == 'Активен' %}badge-green{% elif t.status == 'Отпуск' %}badge-red{% else %}badge-yellow{% endif %}"
+                    >{{ t.status }}</span
+                  >
+                </td>
+                <td>
+                  <button
+                    onclick="event.stopPropagation(); deleteTeacher({{ t.id }})"
+                    style="
+                      background: rgba(255, 80, 80, 0.1);
+                      border: 1px solid rgba(255, 80, 80, 0.2);
+                      color: #ff8080;
+                      padding: 4px 10px;
+                      border-radius: 6px;
+                      cursor: pointer;
+                      font-size: 11px;
+                    "
+                  >
+                    Удалить
+                  </button>
+                </td>
               </tr>
-              <tr
-                class="clickable-row"
-                onclick="
-                  showTeacher(
-                    'Тологон к М.',
-                    'История, ЧиО',
-                    '102',
-                    'tologon@su.edu.kg',
-                    'Кыргызстан',
-                    '1980',
-                    '+996 700 200 002',
-                    '12 лет',
-                  )
-                "
-              >
-                <td>Тологон к М.</td>
-                <td>История, ЧиО</td>
-                <td>102</td>
-                <td>tologon@su.edu.kg</td>
-                <td><span class="badge badge-green">Активен</span></td>
-              </tr>
-              <tr
-                class="clickable-row"
-                onclick="
-                  showTeacher(
-                    'Заирбеков Б.',
-                    'Веб-разработка',
-                    '102',
-                    'zairbekov@su.edu.kg',
-                    'Кыргызстан',
-                    '2005',
-                    '+996 700 200 003',
-                    '2 года',
-                  )
-                "
-              >
-                <td>Заирбеков Б.</td>
-                <td>Веб-разработка</td>
-                <td>102</td>
-                <td>zairbekov@su.edu.kg</td>
-                <td><span class="badge badge-red">Отпуск</span></td>
-              </tr>
-              <tr
-                class="clickable-row"
-                onclick="
-                  showTeacher(
-                    'Моне Р.',
-                    'English',
-                    '101',
-                    'mone@su.edu.kg',
-                    'Кыргызстан',
-                    '2002',
-                    '+996 700 200 004',
-                    '3 года',
-                  )
-                "
-              >
-                <td>Моне Р.</td>
-                <td>English</td>
-                <td>101</td>
-                <td>mone@su.edu.kg</td>
-                <td><span class="badge badge-green">Активен</span></td>
-              </tr>
-              <tr
-                class="clickable-row"
-                onclick="
-                  showTeacher(
-                    'Макешова А.Д.',
-                    'Химия, Биология',
-                    '102',
-                    'makeshova@su.edu.kg',
-                    'Кыргызстан',
-                    '1979',
-                    '+996 700 200 005',
-                    '14 лет',
-                  )
-                "
-              >
-                <td>Макешова А.Д.</td>
-                <td>Химия, Биология</td>
-                <td>102</td>
-                <td>makeshova@su.edu.kg</td>
-                <td><span class="badge badge-green">Активен</span></td>
-              </tr>
-              <tr
-                class="clickable-row"
-                onclick="
-                  showTeacher(
-                    'Келдибеков Э.',
-                    'ДПМ, Физкультура',
-                    '302',
-                    'keldib@su.edu.kg',
-                    'Кыргызстан',
-                    '1983',
-                    '+996 700 200 006',
-                    '9 лет',
-                  )
-                "
-              >
-                <td>Келдибеков Э.</td>
-                <td>ДПМ, Физкультура</td>
-                <td>302</td>
-                <td>keldib@su.edu.kg</td>
-                <td><span class="badge badge-green">Активен</span></td>
-              </tr>
-              <tr
-                class="clickable-row"
-                onclick="
-                  showTeacher(
-                    'Кошуев А.Ж.',
-                    'Физика, Астрономия, Математика',
-                    '202',
-                    'koshuev@su.edu.kg',
-                    'Кыргызстан',
-                    '1977',
-                    '+996 700 200 007',
-                    '16 лет',
-                  )
-                "
-              >
-                <td>Кошуев А.Ж.</td>
-                <td>Физика, Астрономия, Математика</td>
-                <td>202</td>
-                <td>koshuev@su.edu.kg</td>
-                <td><span class="badge badge-green">Активен</span></td>
-              </tr>
-              <tr
-                class="clickable-row"
-                onclick="
-                  showTeacher(
-                    'Бактыбаевна А.',
-                    'Алгебра, Геометрия',
-                    '102',
-                    'baktybay@su.edu.kg',
-                    'Кыргызстан',
-                    '1981',
-                    '+996 700 200 008',
-                    '11 лет',
-                  )
-                "
-              >
-                <td>Бактыбаевна А.</td>
-                <td>Алгебра, Геометрия</td>
-                <td>102</td>
-                <td>baktybay@su.edu.kg</td>
-                <td><span class="badge badge-green">Активен</span></td>
-              </tr>
+              {% endfor %}
             </tbody>
           </table>
         </div>
@@ -2424,304 +1891,29 @@
       <div class="page" id="page-attendance">
         <div class="page-header">
           <div class="page-title">✓ Посещаемость</div>
-          <div class="page-sub">
-            Отмечай присутствие студентов группы CS 13-25
-          </div>
+          <div class="page-sub">Отметить присутствие студентов CS 13-25</div>
         </div>
         <div class="table-card">
-          <div class="table-header">
-            <div class="table-title">CS 13-25 — Сегодня</div>
-            <span class="badge badge-blue">Сегодня</span>
-          </div>
           <div id="attendance-list">
+            {% for s in students %} {% if s.status != 'Отчисление' %}
             <div class="attend-row">
-              <div class="attend-name">Абдукаюмов Абубакир</div>
+              <div class="attend-name">{{ s.name }}</div>
               <div class="attend-btns">
                 <button
-                  class="btn-attend present"
-                  onclick="markAttend(this, 'present')"
+                  class="btn-attend {% if attendance_today.get(s.id) == 'present' %}present{% endif %}"
+                  onclick="markAttend(this, 'present', {{ s.id }}, '{{ today_str }}')"
                 >
-                  ✓ Присутствует</button
-                ><button
-                  class="btn-attend"
-                  onclick="markAttend(this, 'absent')"
+                  ✓ Присутствует
+                </button>
+                <button
+                  class="btn-attend {% if attendance_today.get(s.id) == 'absent' %}absent{% endif %}"
+                  onclick="markAttend(this, 'absent', {{ s.id }}, '{{ today_str }}')"
                 >
                   ✗ Отсутствует
                 </button>
               </div>
             </div>
-            <div class="attend-row">
-              <div class="attend-name">Абдылдаев Атай</div>
-              <div class="attend-btns">
-                <button
-                  class="btn-attend present"
-                  onclick="markAttend(this, 'present')"
-                >
-                  ✓ Присутствует</button
-                ><button
-                  class="btn-attend"
-                  onclick="markAttend(this, 'absent')"
-                >
-                  ✗ Отсутствует
-                </button>
-              </div>
-            </div>
-            <div class="attend-row">
-              <div class="attend-name">Абсаламов Марсел</div>
-              <div class="attend-btns">
-                <button
-                  class="btn-attend present"
-                  onclick="markAttend(this, 'present')"
-                >
-                  ✓ Присутствует</button
-                ><button
-                  class="btn-attend"
-                  onclick="markAttend(this, 'absent')"
-                >
-                  ✗ Отсутствует
-                </button>
-              </div>
-            </div>
-            <div class="attend-row">
-              <div class="attend-name">Азаматов Рамазан</div>
-              <div class="attend-btns">
-                <button
-                  class="btn-attend present"
-                  onclick="markAttend(this, 'present')"
-                >
-                  ✓ Присутствует</button
-                ><button
-                  class="btn-attend"
-                  onclick="markAttend(this, 'absent')"
-                >
-                  ✗ Отсутствует
-                </button>
-              </div>
-            </div>
-            <div class="attend-row">
-              <div class="attend-name">Акбаралиев Маруф</div>
-              <div class="attend-btns">
-                <button
-                  class="btn-attend present"
-                  onclick="markAttend(this, 'present')"
-                >
-                  ✓ Присутствует</button
-                ><button
-                  class="btn-attend"
-                  onclick="markAttend(this, 'absent')"
-                >
-                  ✗ Отсутствует
-                </button>
-              </div>
-            </div>
-            <div class="attend-row">
-              <div class="attend-name">Анарбеков Акылбек</div>
-              <div class="attend-btns">
-                <button
-                  class="btn-attend"
-                  onclick="markAttend(this, 'present')"
-                >
-                  ✓ Присутствует</button
-                ><button
-                  class="btn-attend absent"
-                  onclick="markAttend(this, 'absent')"
-                >
-                  ✗ Отсутствует
-                </button>
-              </div>
-            </div>
-            <div class="attend-row">
-              <div class="attend-name">Асанбекова Үмүтай</div>
-              <div class="attend-btns">
-                <button
-                  class="btn-attend present"
-                  onclick="markAttend(this, 'present')"
-                >
-                  ✓ Присутствует</button
-                ><button
-                  class="btn-attend"
-                  onclick="markAttend(this, 'absent')"
-                >
-                  ✗ Отсутствует
-                </button>
-              </div>
-            </div>
-            <div class="attend-row">
-              <div class="attend-name">Бейшенбеков Эмир</div>
-              <div class="attend-btns">
-                <button
-                  class="btn-attend present"
-                  onclick="markAttend(this, 'present')"
-                >
-                  ✓ Присутствует</button
-                ><button
-                  class="btn-attend"
-                  onclick="markAttend(this, 'absent')"
-                >
-                  ✗ Отсутствует
-                </button>
-              </div>
-            </div>
-            <div class="attend-row">
-              <div class="attend-name">Джолдасбеков Нурсултан</div>
-              <div class="attend-btns">
-                <button
-                  class="btn-attend present"
-                  onclick="markAttend(this, 'present')"
-                >
-                  ✓ Присутствует</button
-                ><button
-                  class="btn-attend"
-                  onclick="markAttend(this, 'absent')"
-                >
-                  ✗ Отсутствует
-                </button>
-              </div>
-            </div>
-            <div class="attend-row">
-              <div class="attend-name">Ишенбеков Эльдар</div>
-              <div class="attend-btns">
-                <button
-                  class="btn-attend present"
-                  onclick="markAttend(this, 'present')"
-                >
-                  ✓ Присутствует</button
-                ><button
-                  class="btn-attend"
-                  onclick="markAttend(this, 'absent')"
-                >
-                  ✗ Отсутствует
-                </button>
-              </div>
-            </div>
-            <div class="attend-row">
-              <div class="attend-name">Каныбеков Барсбек</div>
-              <div class="attend-btns">
-                <button
-                  class="btn-attend present"
-                  onclick="markAttend(this, 'present')"
-                >
-                  ✓ Присутствует</button
-                ><button
-                  class="btn-attend"
-                  onclick="markAttend(this, 'absent')"
-                >
-                  ✗ Отсутствует
-                </button>
-              </div>
-            </div>
-            <div class="attend-row">
-              <div class="attend-name">Койлубаев Билал</div>
-              <div class="attend-btns">
-                <button
-                  class="btn-attend present"
-                  onclick="markAttend(this, 'present')"
-                >
-                  ✓ Присутствует</button
-                ><button
-                  class="btn-attend"
-                  onclick="markAttend(this, 'absent')"
-                >
-                  ✗ Отсутствует
-                </button>
-              </div>
-            </div>
-            <div class="attend-row">
-              <div class="attend-name">Кулмамбетов Нурдин</div>
-              <div class="attend-btns">
-                <button
-                  class="btn-attend present"
-                  onclick="markAttend(this, 'present')"
-                >
-                  ✓ Присутствует</button
-                ><button
-                  class="btn-attend"
-                  onclick="markAttend(this, 'absent')"
-                >
-                  ✗ Отсутствует
-                </button>
-              </div>
-            </div>
-            <div class="attend-row">
-              <div class="attend-name">Орозбаев Оомат</div>
-              <div class="attend-btns">
-                <button
-                  class="btn-attend present"
-                  onclick="markAttend(this, 'present')"
-                >
-                  ✓ Присутствует</button
-                ><button
-                  class="btn-attend"
-                  onclick="markAttend(this, 'absent')"
-                >
-                  ✗ Отсутствует
-                </button>
-              </div>
-            </div>
-            <div class="attend-row">
-              <div class="attend-name">Сапаркулова Айназик</div>
-              <div class="attend-btns">
-                <button
-                  class="btn-attend present"
-                  onclick="markAttend(this, 'present')"
-                >
-                  ✓ Присутствует</button
-                ><button
-                  class="btn-attend"
-                  onclick="markAttend(this, 'absent')"
-                >
-                  ✗ Отсутствует
-                </button>
-              </div>
-            </div>
-            <div class="attend-row">
-              <div class="attend-name">Шукурбекова Сезим</div>
-              <div class="attend-btns">
-                <button
-                  class="btn-attend present"
-                  onclick="markAttend(this, 'present')"
-                >
-                  ✓ Присутствует</button
-                ><button
-                  class="btn-attend"
-                  onclick="markAttend(this, 'absent')"
-                >
-                  ✗ Отсутствует
-                </button>
-              </div>
-            </div>
-            <div class="attend-row">
-              <div class="attend-name">Турусбеков Элдос</div>
-              <div class="attend-btns">
-                <button
-                  class="btn-attend present"
-                  onclick="markAttend(this, 'present')"
-                >
-                  ✓ Присутствует</button
-                ><button
-                  class="btn-attend"
-                  onclick="markAttend(this, 'absent')"
-                >
-                  ✗ Отсутствует
-                </button>
-              </div>
-            </div>
-            <div class="attend-row">
-              <div class="attend-name">Томаев Марат</div>
-              <div class="attend-btns">
-                <button
-                  class="btn-attend present"
-                  onclick="markAttend(this, 'present')"
-                >
-                  ✓ Присутствует</button
-                ><button
-                  class="btn-attend"
-                  onclick="markAttend(this, 'absent')"
-                >
-                  ✗ Отсутствует
-                </button>
-              </div>
-            </div>
+            {% endif %} {% endfor %}
           </div>
         </div>
       </div>
@@ -2852,7 +2044,7 @@
               </div>
               <div class="progress-pct" style="color: var(--accent2)">95%</div>
             </div>
-             <div class="progress-row">
+            <div class="progress-row">
               <div class="progress-name">Койлубаев Билал</div>
               <div class="progress-bar-wrap">
                 <div
@@ -2980,7 +2172,7 @@
               </div>
               <div class="progress-pct" style="color: #ffc800">75%</div>
             </div>
-             <div class="progress-row">
+            <div class="progress-row">
               <div class="progress-name">Ишенбеков Эльдар</div>
               <div class="progress-bar-wrap">
                 <div
@@ -3002,7 +2194,7 @@
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px">
           <div class="table-card" style="padding: 24px">
             <div class="table-title" style="margin-bottom: 16px">
-              🜲 Лучшая посещаемость
+              🏆 Лучшая посещаемость
             </div>
             <div style="display: flex; flex-direction: column; gap: 12px">
               <div class="rank-item">
@@ -3057,7 +2249,7 @@
           </div>
           <div class="table-card" style="padding: 24px">
             <div class="table-title" style="margin-bottom: 16px">
-              ⚠︎ Требуют внимания
+              ⚠️ Требуют внимания
             </div>
             <div style="display: flex; flex-direction: column; gap: 12px">
               <div class="rank-item">
@@ -3066,7 +2258,7 @@
                     class="rank-num"
                     style="background: rgba(255, 80, 80, 0.15); font-size: 16px"
                   >
-                    ⚠︎
+                    ⚠️
                   </div>
                   <span style="font-size: 13px; font-weight: 500"
                     >Анарбеков Акылбек</span
@@ -3080,7 +2272,7 @@
                     class="rank-num"
                     style="background: rgba(255, 200, 0, 0.15); font-size: 16px"
                   >
-                    ⚠︎
+                    ⚠️
                   </div>
                   <span style="font-size: 13px; font-weight: 500"
                     >Томаев Марат</span
@@ -3094,7 +2286,7 @@
                     class="rank-num"
                     style="background: rgba(255, 200, 0, 0.15); font-size: 16px"
                   >
-                    ⚠︎
+                    ⚠️
                   </div>
                   <span style="font-size: 13px; font-weight: 500"
                     >Бейшенбеков Эмир</span
@@ -3115,293 +2307,86 @@
             Общайся с одногруппниками в реальном времени
           </div>
         </div>
-        <div style="display: grid; grid-template-columns: 1fr 280px; gap: 20px">
-          <div class="chat-container" style="height: 480px">
-            <div class="chat-header-bar">
-              <div
-                style="
-                  width: 36px;
-                  height: 36px;
-                  border-radius: 50%;
-                  background: linear-gradient(135deg, #f093fb, #f5576c);
-                  display: flex;
-                  align-items: center;
-                  justify-content: center;
-                  font-size: 29px;
-                "
-              >
-                ✍︎
-              </div>
-              <div>
-                <div class="chat-ai-name">CS 13-25 — Общий чат</div>
-                <div class="chat-ai-status" id="online-count">● онлайн</div>
-              </div>
+        <div class="chat-container">
+          <div class="chat-header-bar">
+            <div
+              class="chat-avatar-ai"
+              style="background: linear-gradient(135deg, #f093fb, #f5576c)"
+            >
+              ✉
             </div>
-            <div class="chat-messages" id="group-messages">
-              <div
-                style="
-                  text-align: center;
-                  padding: 20px;
-                  color: var(--muted);
-                  font-size: 13px;
-                "
-              >
-                Добро пожаловать в чат группы CS 13-25!<br />Начни общение
-                первым.
-              </div>
-            </div>
-            <div class="chat-input-area">
-              <input
-                type="text"
-                class="chat-input"
-                id="group-input"
-                placeholder="Написать сообщение..."
-                onkeypress="if (event.key === 'Enter') sendGroupMsg();"
-              />
-              <button class="chat-send" onclick="sendGroupMsg()">➤</button>
+            <div>
+              <div class="chat-ai-name">Чат CS 13-25</div>
+              <div class="chat-ai-status" style="color: #f093fb">● онлайн</div>
             </div>
           </div>
-          <div>
-            <div class="table-card">
-              <div class="table-header">
-                <div class="table-title">✍︎ Участники</div>
+          <div class="chat-messages" id="group-messages">
+            {% if messages %} {% for m in messages %}
+            <div
+              class="msg {% if m.user_name == current_user.name %}user-msg{% else %}ai-msg{% endif %}"
+            >
+              <div
+                class="msg-av"
+                style="background:{% if m.user_name == current_user.name %}var(--accent){% else %}rgba(240,147,251,0.2){% endif %};font-size:12px;font-weight:700;"
+              >
+                {{ m.user_name[0] }}
               </div>
-              <div style="padding: 8px 0">
+              <div style="max-width: 70%">
+                {% if m.user_name != current_user.name %}
                 <div
                   style="
-                    padding: 10px 16px;
-                    display: flex;
-                    align-items: center;
-                    gap: 10px;
+                    font-size: 11px;
+                    color: var(--muted);
+                    margin-bottom: 4px;
                   "
                 >
-                  <div
-                    style="
-                      width: 8px;
-                      height: 8px;
-                      border-radius: 50%;
-                      background: var(--accent2);
-                      flex-shrink: 0;
-                    "
-                  ></div>
-                  <div
-                    style="
-                      width: 32px;
-                      height: 32px;
-                      border-radius: 50%;
-                      background: linear-gradient(
-                        135deg,
-                        var(--accent),
-                        var(--accent2)
-                      );
-                      display: flex;
-                      align-items: center;
-                      justify-content: center;
-                      font-size: 12px;
-                      font-weight: 700;
-                    "
-                  >
-                    {{ current_user.name[0] }}
-                  </div>
-                  <div>
-                    <div style="font-size: 13px; font-weight: 600">
-                      {{ current_user.name }}
-                      <span
-                        style="
-                          font-size: 10px;
-                          color: var(--accent);
-                          background: rgba(108, 99, 255, 0.1);
-                          padding: 2px 8px;
-                          border-radius: 100px;
-                        "
-                        >Вы</span
-                      >
-                    </div>
-                    <div style="font-size: 11px; color: var(--muted)">
-                      онлайн
-                    </div>
-                  </div>
+                  {{ m.user_name }}
                 </div>
-                <div id="members-list">
+                {% endif %}
+                <div
+                  class="msg-text"
+                  style="{% if m.user_name == current_user.name %}background:var(--accent);border-bottom-right-radius:4px;{% else %}background:rgba(240,147,251,0.1);border:1px solid rgba(240,147,251,0.2);border-bottom-left-radius:4px;{% endif %}"
+                >
+                  {{ m.text }}
                   <div
                     style="
-                      padding: 10px 16px;
-                      display: flex;
-                      align-items: center;
-                      gap: 10px;
+                      font-size: 10px;
+                      opacity: 0.6;
+                      margin-top: 4px;
+                      text-align: right;
                     "
                   >
-                    <div
-                      style="
-                        width: 8px;
-                        height: 8px;
-                        border-radius: 50%;
-                        background: var(--muted);
-                        flex-shrink: 0;
-                      "
-                    ></div>
-                    <div
-                      style="
-                        width: 32px;
-                        height: 32px;
-                        border-radius: 50%;
-                        background: rgba(255, 255, 255, 0.08);
-                        display: flex;
-                        align-items: center;
-                        justify-content: center;
-                        font-size: 12px;
-                        font-weight: 700;
-                      "
-                    >
-                      А
-                    </div>
-                    <div>
-                      <div style="font-size: 13px; font-weight: 600">
-                        Абдукаюмов Абубакир
-                      </div>
-                      <div style="font-size: 11px; color: var(--muted)">
-                        не в сети
-                      </div>
-                    </div>
-                  </div>
-                  <div
-                    style="
-                      padding: 10px 16px;
-                      display: flex;
-                      align-items: center;
-                      gap: 10px;
-                    "
-                  >
-                    <div
-                      style="
-                        width: 8px;
-                        height: 8px;
-                        border-radius: 50%;
-                        background: var(--muted);
-                        flex-shrink: 0;
-                      "
-                    ></div>
-                    <div
-                      style="
-                        width: 32px;
-                        height: 32px;
-                        border-radius: 50%;
-                        background: rgba(255, 255, 255, 0.08);
-                        display: flex;
-                        align-items: center;
-                        justify-content: center;
-                        font-size: 12px;
-                        font-weight: 700;
-                      "
-                    >
-                      А
-                    </div>
-                    <div>
-                      <div style="font-size: 13px; font-weight: 600">
-                        Абдылдаев Атай
-                      </div>
-                      <div style="font-size: 11px; color: var(--muted)">
-                        не в сети
-                      </div>
-                    </div>
-                  </div>
-                  <div
-                    style="
-                      padding: 10px 16px;
-                      display: flex;
-                      align-items: center;
-                      gap: 10px;
-                    "
-                  >
-                    <div
-                      style="
-                        width: 8px;
-                        height: 8px;
-                        border-radius: 50%;
-                        background: var(--muted);
-                        flex-shrink: 0;
-                      "
-                    ></div>
-                    <div
-                      style="
-                        width: 32px;
-                        height: 32px;
-                        border-radius: 50%;
-                        background: rgba(255, 255, 255, 0.08);
-                        display: flex;
-                        align-items: center;
-                        justify-content: center;
-                        font-size: 12px;
-                        font-weight: 700;
-                      "
-                    >
-                      А
-                    </div>
-                    <div>
-                      <div style="font-size: 13px; font-weight: 600">
-                        Абсаламов Марсел
-                      </div>
-                      <div style="font-size: 11px; color: var(--muted)">
-                        не в сети
-                      </div>
-                    </div>
+                    {{ m.time }}
                   </div>
                 </div>
               </div>
             </div>
+            {% endfor %} {% else %}
+            <div
+              style="
+                text-align: center;
+                padding: 20px;
+                color: var(--muted);
+                font-size: 13px;
+              "
+            >
+              Добро пожаловать в чат группы CS 13-25!<br />Начни общение первым.
+            </div>
+            {% endif %}
+          </div>
+          <div class="chat-input-area">
+            <input
+              type="text"
+              class="chat-input"
+              id="group-input"
+              placeholder="Написать сообщение..."
+              onkeypress="if (event.key === 'Enter') sendGroupMsg();"
+            />
+            <button class="chat-send" onclick="sendGroupMsg()">➤</button>
           </div>
         </div>
       </div>
 
-      <script>
-        function sendGroupMsg() {
-          const input = document.getElementById("group-input");
-          const msgs = document.getElementById("group-messages");
-          const text = input.value.trim();
-          if (!text) return;
-
-          const welcome = msgs.querySelector(
-            'div[style*="text-align: center"]',
-          );
-          if (welcome) welcome.remove();
-
-          const row = document.createElement("div");
-          row.style.cssText =
-            "display:flex; align-items:flex-end; gap:8px; flex-direction:row-reverse; margin-bottom:6px;";
-
-          const avatar = document.createElement("div");
-          avatar.style.cssText =
-            "width:28px; height:28px; border-radius:50%; background:linear-gradient(135deg,var(--accent),var(--accent2)); display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; flex-shrink:0;";
-          avatar.textContent = "{{ current_user.name[0] }}";
-
-          const content = document.createElement("div");
-          content.style.cssText =
-            "display:flex; flex-direction:column; align-items:flex-end; max-width:65%;";
-
-          const bubble = document.createElement("div");
-          bubble.style.cssText =
-            "background:var(--accent); color:#fff; padding:9px 13px; border-radius:16px 16px 4px 16px; font-size:13px; line-height:1.5; word-break:break-word;";
-          bubble.textContent = text;
-
-          const time = document.createElement("div");
-          time.style.cssText =
-            "font-size:10px; color:var(--muted); margin-top:3px;";
-          const now = new Date();
-          time.textContent =
-            now.getHours().toString().padStart(2, "0") +
-            ":" +
-            now.getMinutes().toString().padStart(2, "0");
-
-          content.appendChild(bubble);
-          content.appendChild(time);
-          row.appendChild(content);
-          row.appendChild(avatar);
-
-          msgs.appendChild(row);
-          msgs.scrollTop = msgs.scrollHeight;
-          input.value = "";
-        }
-      </script>
       <!-- AI -->
       <div class="page" id="page-ai">
         <div class="page-header">
@@ -3442,7 +2427,52 @@
       </div>
     </main>
 
-    <!-- MODAL СОБЫТИЕ - ПРОСМОТР -->
+    <!-- ===== КАСТОМНЫЙ CONFIRM MODAL ===== -->
+    <div class="modal-overlay" id="modal-confirm">
+      <div
+        class="modal"
+        style="max-width: 380px; text-align: center; padding: 40px 32px"
+      >
+        <div class="confirm-icon-wrap danger" id="confirm-icon-wrap">
+          <span id="confirm-icon">🗑️</span>
+        </div>
+        <div
+          style="
+            font-family: &quot;Syne&quot;, sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+          "
+          id="confirm-title"
+        >
+          Удалить?
+        </div>
+        <div
+          style="
+            font-size: 14px;
+            color: var(--muted);
+            margin-bottom: 32px;
+            line-height: 1.7;
+          "
+          id="confirm-text"
+        >
+          Это действие нельзя отменить.
+        </div>
+        <div style="display: flex; gap: 12px">
+          <button
+            class="btn-cancel"
+            style="flex: 1; padding: 13px; font-size: 14px; border-radius: 10px"
+            onclick="closeConfirm()"
+          >
+            Отмена
+          </button>
+          <button class="btn-danger" id="confirm-ok-btn">🗑️ Удалить</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL СОБЫТИЕ ПРОСМОТР -->
     <div class="modal-overlay" id="modal-event-view">
       <div class="modal" style="max-width: 480px">
         <div
@@ -3776,8 +2806,161 @@
       </div>
     </div>
 
+    <!-- MODAL ДОБАВИТЬ УРОК -->
+    <div class="modal-overlay" id="modal-lesson">
+      <div class="modal">
+        <div class="modal-title">➕ Добавить урок</div>
+        <input type="hidden" id="lesson-day" />
+        <div class="form-group">
+          <label>День недели</label
+          ><input
+            type="text"
+            id="lesson-day-show"
+            readonly
+            style="opacity: 0.6"
+          />
+        </div>
+        <div class="form-group">
+          <label>Начало</label><input type="time" id="lesson-start" />
+        </div>
+        <div class="form-group">
+          <label>Конец</label><input type="time" id="lesson-end" />
+        </div>
+        <div class="form-group">
+          <label>Предмет</label
+          ><input type="text" id="lesson-subject" placeholder="Алгебра" />
+        </div>
+        <div class="form-group">
+          <label>Преподаватель</label
+          ><input
+            type="text"
+            id="lesson-teacher"
+            placeholder="Бактыбаевна А."
+          />
+        </div>
+        <div class="form-group">
+          <label>Кабинет</label
+          ><input type="text" id="lesson-room" placeholder="Каб. 102" />
+        </div>
+        <div class="modal-btns">
+          <button
+            class="btn-cancel"
+            onclick="
+              document.getElementById('modal-lesson').classList.remove('open')
+            "
+          >
+            Отмена
+          </button>
+          <button class="btn-save" onclick="saveLesson()">Сохранить</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL ДОБАВИТЬ СТУДЕНТА -->
+    <div class="modal-overlay" id="modal-add-student">
+      <div class="modal">
+        <div class="modal-title">➕ Добавить студента</div>
+        <div class="form-group">
+          <label>Полное имя</label
+          ><input type="text" id="ns-name" placeholder="Иванов Иван" />
+        </div>
+        <div class="form-group">
+          <label>Email</label
+          ><input type="email" id="ns-email" placeholder="ivan@su.edu.kg" />
+        </div>
+        <div class="form-group">
+          <label>Телефон</label
+          ><input type="text" id="ns-phone" placeholder="+996 700 000 000" />
+        </div>
+        <div class="form-group">
+          <label>Дата рождения</label
+          ><input type="text" id="ns-birth" placeholder="01.01.2009" />
+        </div>
+        <div class="form-group">
+          <label>Адрес</label
+          ><input type="text" id="ns-address" placeholder="Бишкек, ул..." />
+        </div>
+        <div class="form-group">
+          <label>Статус</label>
+          <select id="ns-status">
+            <option value="Учится">Учится</option>
+            <option value="Отчисление">Отчисление</option>
+            <option value="Академотпуск">Академотпуск</option>
+          </select>
+        </div>
+        <div class="modal-btns">
+          <button
+            class="btn-cancel"
+            onclick="
+              document
+                .getElementById('modal-add-student')
+                .classList.remove('open')
+            "
+          >
+            Отмена
+          </button>
+          <button class="btn-save" onclick="saveStudent()">Сохранить</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL ДОБАВИТЬ ПРЕПОДАВАТЕЛЯ -->
+    <div class="modal-overlay" id="modal-add-teacher">
+      <div class="modal">
+        <div class="modal-title">➕ Добавить преподавателя</div>
+        <div class="form-group">
+          <label>Полное имя</label
+          ><input type="text" id="nt-name" placeholder="Иванов И.И." />
+        </div>
+        <div class="form-group">
+          <label>Предметы</label
+          ><input
+            type="text"
+            id="nt-subjects"
+            placeholder="Алгебра, Геометрия"
+          />
+        </div>
+        <div class="form-group">
+          <label>Кабинет</label
+          ><input type="text" id="nt-room" placeholder="102" />
+        </div>
+        <div class="form-group">
+          <label>Email</label
+          ><input type="email" id="nt-email" placeholder="teacher@su.edu.kg" />
+        </div>
+        <div class="form-group">
+          <label>Телефон</label
+          ><input type="text" id="nt-phone" placeholder="+996 700 000 000" />
+        </div>
+        <div class="form-group">
+          <label>Стаж</label
+          ><input type="text" id="nt-experience" placeholder="5 лет" />
+        </div>
+        <div class="form-group">
+          <label>Статус</label>
+          <select id="nt-status">
+            <option value="Активен">Активен</option>
+            <option value="Отпуск">Отпуск</option>
+          </select>
+        </div>
+        <div class="modal-btns">
+          <button
+            class="btn-cancel"
+            onclick="
+              document
+                .getElementById('modal-add-teacher')
+                .classList.remove('open')
+            "
+          >
+            Отмена
+          </button>
+          <button class="btn-save" onclick="saveTeacher()">Сохранить</button>
+        </div>
+      </div>
+    </div>
+
     <script>
-      // EVENTS DATA
+      // ===== EVENTS DATA =====
       const events = [
         {
           id: 1,
@@ -3857,11 +3040,42 @@
           time: "10:00",
           teacher: "Келдибеков Э.",
           room: "Спортивный зал",
-          desc: "Ежегодный межгрупповой спортивный турнир. Футбол, волейбол, баскетбол. Группа CS 13-25 участвует в футболе.",
+          desc: "Ежегодный межгрупповой спортивный турнир. Футбол, волейбол, баскетбол.",
         },
       ];
 
-      // CALENDAR
+      // ===== КАСТОМНЫЙ CONFIRM =====
+      let confirmCallback = null;
+
+      function showConfirm(title, text, icon, callback) {
+        document.getElementById("confirm-title").textContent = title;
+        document.getElementById("confirm-text").textContent = text;
+        document.getElementById("confirm-icon").textContent = icon || "🗑️";
+        confirmCallback = callback;
+        document.getElementById("modal-confirm").classList.add("open");
+      }
+
+      function closeConfirm() {
+        document.getElementById("modal-confirm").classList.remove("open");
+        confirmCallback = null;
+      }
+
+      document
+        .getElementById("confirm-ok-btn")
+        .addEventListener("click", () => {
+          const cb = confirmCallback;
+          closeConfirm();
+          if (cb) cb();
+        });
+
+      // Закрыть при клике на фон
+      document
+        .getElementById("modal-confirm")
+        .addEventListener("click", function (e) {
+          if (e.target === this) closeConfirm();
+        });
+
+      // ===== CALENDAR =====
       let currentDate = new Date();
 
       function renderCalendar() {
@@ -3883,26 +3097,21 @@
         ];
         document.getElementById("cal-month-title").textContent =
           monthNames[month] + " " + year;
-
         const firstDay = new Date(year, month, 1).getDay();
         const daysInMonth = new Date(year, month + 1, 0).getDate();
         const daysInPrev = new Date(year, month, 0).getDate();
         const startDay = firstDay === 0 ? 6 : firstDay - 1;
-
         const grid = document.getElementById("cal-grid");
         const dayNames = grid.querySelectorAll(".cal-day-name");
         grid.innerHTML = "";
         dayNames.forEach((d) => grid.appendChild(d.cloneNode(true)));
-
         const today = new Date();
-
         for (let i = startDay - 1; i >= 0; i--) {
           const d = document.createElement("div");
           d.className = "cal-day other-month";
           d.innerHTML = `<div class="cal-date">${daysInPrev - i}</div>`;
           grid.appendChild(d);
         }
-
         for (let day = 1; day <= daysInMonth; day++) {
           const d = document.createElement("div");
           const isToday =
@@ -3910,10 +3119,8 @@
             month === today.getMonth() &&
             year === today.getFullYear();
           d.className = "cal-day" + (isToday ? " today" : "");
-
           const dateStr = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
           const dayEvents = events.filter((e) => e.date === dateStr);
-
           let html = `<div class="cal-date">${day}</div>`;
           dayEvents.forEach((ev) => {
             html += `<div class="cal-event ${ev.type}" onclick="showEventInfo(events.find(e=>e.id===${ev.id}))">${ev.title}</div>`;
@@ -3921,7 +3128,6 @@
           d.innerHTML = html;
           grid.appendChild(d);
         }
-
         const remaining = 42 - (startDay + daysInMonth);
         for (let i = 1; i <= remaining; i++) {
           const d = document.createElement("div");
@@ -3929,7 +3135,6 @@
           d.innerHTML = `<div class="cal-date">${i}</div>`;
           grid.appendChild(d);
         }
-
         renderEventsList();
       }
 
@@ -3941,7 +3146,6 @@
         list.innerHTML = sorted
           .map((ev) => {
             const d = new Date(ev.date);
-            const day = d.getDate();
             const months = [
               "Янв",
               "Фев",
@@ -3956,19 +3160,11 @@
               "Ноя",
               "Дек",
             ];
-            return `
-            <div class="event-card ${ev.type}" onclick="showEventInfo(events.find(e=>e.id===${ev.id}))">
-              <div class="event-date-box">
-                <div class="event-date-day">${day}</div>
-                <div class="event-date-month">${months[d.getMonth()]}</div>
-              </div>
-              <div class="event-info">
-                <div class="event-name">${ev.title}</div>
-                <div class="event-meta">⏱ ${ev.time} • 𓉞 ${ev.room} • 🕮 ${ev.teacher}</div>
-              </div>
-              <span class="badge" style="${ev.type === "exam" ? "background:rgba(255,80,80,0.12);color:#ff8080" : "background:rgba(108,99,255,0.12);color:var(--accent)"}">${ev.type === "exam" ? "Экзамен" : "Мероприятие"}</span>
-            </div>
-          `;
+            return `<div class="event-card ${ev.type}" onclick="showEventInfo(events.find(e=>e.id===${ev.id}))">
+            <div class="event-date-box"><div class="event-date-day">${d.getDate()}</div><div class="event-date-month">${months[d.getMonth()]}</div></div>
+            <div class="event-info"><div class="event-name">${ev.title}</div><div class="event-meta">⏱ ${ev.time} • 𓉞 ${ev.room} • 🕮 ${ev.teacher}</div></div>
+            <span class="badge" style="${ev.type === "exam" ? "background:rgba(255,80,80,0.12);color:#ff8080" : "background:rgba(108,99,255,0.12);color:var(--accent)"}">${ev.type === "exam" ? "Экзамен" : "Мероприятие"}</span>
+          </div>`;
           })
           .join("");
       }
@@ -4019,38 +3215,7 @@
         document.getElementById("modal-event-view").classList.add("open");
       }
 
-      function addEvent() {
-        const title = document.getElementById("new-ev-title").value;
-        const type = document.getElementById("new-ev-type").value;
-        const date = document.getElementById("new-ev-date").value;
-        const time = document.getElementById("new-ev-time").value;
-        const teacher = document.getElementById("new-ev-teacher").value;
-        const room = document.getElementById("new-ev-room").value;
-        const desc = document.getElementById("new-ev-desc").value;
-        if (!title || !date) return;
-        const newEv = {
-          id: events.length + 1,
-          title,
-          type,
-          date,
-          time,
-          teacher,
-          room,
-          desc,
-        };
-        events.push(newEv);
-        renderCalendar();
-        document.getElementById("modal-event").classList.remove("open");
-        document.getElementById("new-ev-title").value = "";
-        document.getElementById("new-ev-date").value = "";
-        document.getElementById("new-ev-time").value = "";
-        document.getElementById("new-ev-teacher").value = "";
-        document.getElementById("new-ev-room").value = "";
-        document.getElementById("new-ev-desc").value = "";
-        alert("✓ Событие добавлено в календарь!");
-      }
-
-      // SEARCH
+      // ===== SEARCH =====
       const searchData = [
         {
           icon: "✍︎",
@@ -4151,19 +3316,15 @@
               d.sub.toLowerCase().includes(q.toLowerCase()),
           )
           .slice(0, 6);
-        if (filtered.length === 0) {
-          res.innerHTML = '<div class="search-empty">Ничего не найдено</div>';
-        } else {
-          res.innerHTML = filtered
-            .map(
-              (d) => `
-            <div class="search-item" onclick="goSearch('${d.page}')">
-              <div class="search-item-icon">${d.icon}</div>
-              <div class="search-item-text"><div>${d.text}</div><div class="search-item-sub">${d.sub}</div></div>
-            </div>`,
-            )
-            .join("");
-        }
+        res.innerHTML =
+          filtered.length === 0
+            ? '<div class="search-empty">Ничего не найдено</div>'
+            : filtered
+                .map(
+                  (d) =>
+                    `<div class="search-item" onclick="goSearch('${d.page}')"><div class="search-item-icon">${d.icon}</div><div class="search-item-text"><div>${d.text}</div><div class="search-item-sub">${d.sub}</div></div></div>`,
+                )
+                .join("");
         res.classList.add("show");
       }
 
@@ -4233,15 +3394,6 @@
         if (name === "calendar") renderCalendar();
       }
 
-      function markAttend(btn, type) {
-        const row = btn.closest(".attend-btns");
-        row
-          .querySelectorAll(".btn-attend")
-          .forEach((b) => b.classList.remove("present", "absent"));
-        btn.classList.add(type);
-        updateStats();
-      }
-
       function updateStats() {
         const rows = document.querySelectorAll("#attendance-list .attend-row");
         let present = 0,
@@ -4262,67 +3414,6 @@
         if (hp) hp.textContent = pct + "%";
       }
 
-      function showStudent(
-        name,
-        group,
-        course,
-        email,
-        citizen,
-        birth,
-        phone,
-        address,
-      ) {
-        document.getElementById("s-avatar").textContent = name[0];
-        document.getElementById("s-name").textContent = name;
-        document.getElementById("s-group").textContent =
-          group + " • " + course + " курс";
-        document.getElementById("s-citizen").textContent = citizen;
-        document.getElementById("s-birth").textContent = birth;
-        document.getElementById("s-phone").textContent = phone;
-        document.getElementById("s-email").textContent = email;
-        document.getElementById("s-address").textContent = address;
-        document.getElementById("modal-student").classList.add("open");
-      }
-
-      function showTeacher(
-        name,
-        subject,
-        room,
-        email,
-        citizen,
-        birth,
-        phone,
-        exp,
-      ) {
-        document.getElementById("t-avatar").textContent = name[0];
-        document.getElementById("t-name").textContent = name;
-        document.getElementById("t-subject-top").textContent =
-          "Преподаватель • Каб. " + room;
-        document.getElementById("t-citizen").textContent = citizen;
-        document.getElementById("t-birth").textContent = birth;
-        document.getElementById("t-phone").textContent = phone;
-        document.getElementById("t-email").textContent = email;
-        document.getElementById("t-exp").textContent = exp;
-        document.getElementById("t-room").textContent = "Каб. " + room;
-        document.getElementById("t-subject").textContent = subject;
-        document.getElementById("modal-teacher").classList.add("open");
-      }
-
-      function addHomework() {
-        const subject = document.getElementById("hw-subject").value;
-        const desc = document.getElementById("hw-desc").value;
-        const deadline = document.getElementById("hw-deadline").value;
-        if (!subject || !desc) return;
-        const html = `<div class="hw-card"><div><div class="hw-subject">${subject}</div><div class="hw-title">${desc}</div><div class="hw-deadline">⏰ Дедлайн: ${deadline}</div></div><span class="badge badge-yellow">В процессе</span></div>`;
-        document
-          .getElementById("hw-list")
-          .insertAdjacentHTML("afterbegin", html);
-        document.getElementById("modal-hw").classList.remove("open");
-        document.getElementById("hw-subject").value = "";
-        document.getElementById("hw-desc").value = "";
-        document.getElementById("hw-deadline").value = "";
-      }
-
       async function sendMessage() {
         const input = document.getElementById("chat-input");
         const text = input.value.trim();
@@ -4331,14 +3422,10 @@
         const messages = document.getElementById("chat-messages");
         messages.insertAdjacentHTML(
           "beforeend",
-          `
-          <div class="msg user-msg"><div class="msg-av">👤</div><div class="msg-text">${text}</div></div>`,
+          `<div class="msg user-msg"><div class="msg-av">👤</div><div class="msg-text">${text}</div></div>`,
         );
-
-        // AI ответы с учётом событий и экзаменов
         const lc = text.toLowerCase();
         let aiReply = null;
-
         if (lc.includes("экзамен") || lc.includes("exam")) {
           const exams = events
             .filter((e) => e.type === "exam")
@@ -4387,23 +3474,19 @@
           lc.includes("hello")
         ) {
           aiReply =
-            "Салам!  Я UniCore AI помощник.\n\nМогу рассказать о:\n📝 Ближайших экзаменах\n🎉 Мероприятиях\n⏰ Дедлайнах\n📅 Расписании\n👨‍🏫 Преподавателях\n\nЧто тебя интересует? 😊";
+            "Салам! Я UniCore AI помощник.\n\nМогу рассказать о:\n📝 Ближайших экзаменах\n🎉 Мероприятиях\n⏰ Дедлайнах\n📅 Расписании\n👨‍🏫 Преподавателях\n\nЧто тебя интересует? 😊";
         }
-
         if (aiReply) {
-          // Локальный ответ без API
           setTimeout(() => {
             messages.insertAdjacentHTML(
               "beforeend",
-              `
-              <div class="msg ai-msg"><div class="msg-av">✧</div><div class="msg-text">${aiReply.replace(/\n/g, "<br>")}</div></div>`,
+              `<div class="msg ai-msg"><div class="msg-av">✧</div><div class="msg-text">${aiReply.replace(/\n/g, "<br>")}</div></div>`,
             );
             messages.scrollTop = messages.scrollHeight;
           }, 600);
           messages.scrollTop = messages.scrollHeight;
           return;
         }
-
         const typing = document.createElement("div");
         typing.className = "msg ai-msg";
         typing.innerHTML = `<div class="msg-av">✧</div><div style="display:flex;gap:4px;padding:10px 14px;background:rgba(108,99,255,0.08);border-radius:12px;align-items:center;"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent);animation:bounce 1.2s infinite;display:block"></span><span style="width:6px;height:6px;border-radius:50%;background:var(--accent);animation:bounce 1.2s 0.2s infinite;display:block"></span><span style="width:6px;height:6px;border-radius:50%;background:var(--accent);animation:bounce 1.2s 0.4s infinite;display:block"></span></div>`;
@@ -4435,6 +3518,251 @@
         updateStats();
         runHomeAnimations();
       });
+
+      // ===== СТУДЕНТЫ =====
+      function showStudent(
+        id,
+        name,
+        group,
+        course,
+        email,
+        citizen,
+        birth,
+        phone,
+        address,
+        status,
+      ) {
+        document.getElementById("s-avatar").textContent = name[0];
+        document.getElementById("s-name").textContent = name;
+        document.getElementById("s-group").textContent =
+          group + " • " + course + " курс";
+        document.getElementById("s-citizen").textContent = citizen;
+        document.getElementById("s-birth").textContent = birth;
+        document.getElementById("s-phone").textContent = phone;
+        document.getElementById("s-email").textContent = email;
+        document.getElementById("s-address").textContent = address;
+        document.getElementById("modal-student").classList.add("open");
+      }
+
+      async function saveStudent() {
+        const data = {
+          name: document.getElementById("ns-name").value,
+          email: document.getElementById("ns-email").value,
+          phone: document.getElementById("ns-phone").value,
+          birth: document.getElementById("ns-birth").value,
+          address: document.getElementById("ns-address").value,
+          status: document.getElementById("ns-status").value,
+          group: "CS 13-25",
+          course: 1,
+          citizen: "Кыргызстан",
+        };
+        if (!data.name) return alert("Введите имя!");
+        const res = await fetch("/api/students", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+        });
+        const result = await res.json();
+        if (result.success) location.reload();
+      }
+
+      async function deleteStudent(id) {
+        showConfirm(
+          "Удалить студента?",
+          "Студент будет удалён из базы данных. Это действие нельзя отменить.",
+          "🗑️",
+          async () => {
+            const res = await fetch(`/api/students/${id}`, {
+              method: "DELETE",
+            });
+            const result = await res.json();
+            if (result.success) location.reload();
+          },
+        );
+      }
+
+      // ===== ПРЕПОДАВАТЕЛИ =====
+      function showTeacher(
+        id,
+        name,
+        subjects,
+        room,
+        email,
+        citizen,
+        birth,
+        phone,
+        experience,
+        status,
+      ) {
+        document.getElementById("t-avatar").textContent = name[0];
+        document.getElementById("t-name").textContent = name;
+        document.getElementById("t-subject-top").textContent =
+          "Преподаватель • Каб. " + room;
+        document.getElementById("t-citizen").textContent = citizen;
+        document.getElementById("t-birth").textContent = birth;
+        document.getElementById("t-phone").textContent = phone;
+        document.getElementById("t-email").textContent = email;
+        document.getElementById("t-exp").textContent = experience;
+        document.getElementById("t-room").textContent = "Каб. " + room;
+        document.getElementById("t-subject").textContent = subjects;
+        document.getElementById("modal-teacher").classList.add("open");
+      }
+
+      async function saveTeacher() {
+        const data = {
+          name: document.getElementById("nt-name").value,
+          subjects: document.getElementById("nt-subjects").value,
+          room: document.getElementById("nt-room").value,
+          email: document.getElementById("nt-email").value,
+          phone: document.getElementById("nt-phone").value,
+          experience: document.getElementById("nt-experience").value,
+          status: document.getElementById("nt-status").value,
+          citizen: "Кыргызстан",
+        };
+        if (!data.name) return alert("Введите имя!");
+        const res = await fetch("/api/teachers", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+        });
+        const result = await res.json();
+        if (result.success) location.reload();
+      }
+
+      async function deleteTeacher(id) {
+        showConfirm(
+          "Удалить преподавателя?",
+          "Преподаватель будет удалён из базы данных. Это действие нельзя отменить.",
+          "🗑️",
+          async () => {
+            const res = await fetch(`/api/teachers/${id}`, {
+              method: "DELETE",
+            });
+            const result = await res.json();
+            if (result.success) location.reload();
+          },
+        );
+      }
+
+      // ===== РАСПИСАНИЕ =====
+      function openAddLesson(day) {
+        document.getElementById("lesson-day").value = day;
+        document.getElementById("lesson-day-show").value =
+          day.charAt(0).toUpperCase() + day.slice(1);
+        document.getElementById("modal-lesson").classList.add("open");
+      }
+
+      async function saveLesson() {
+        const data = {
+          day: document.getElementById("lesson-day").value,
+          time_start: document.getElementById("lesson-start").value,
+          time_end: document.getElementById("lesson-end").value,
+          subject: document.getElementById("lesson-subject").value,
+          teacher: document.getElementById("lesson-teacher").value,
+          room: document.getElementById("lesson-room").value,
+        };
+        if (!data.subject || !data.day) return alert("Заполни все поля!");
+        const res = await fetch("/api/schedule", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+        });
+        const result = await res.json();
+        if (result.success) location.reload();
+      }
+
+      async function deleteLesson(id) {
+        showConfirm(
+          "Удалить урок?",
+          "Урок будет удалён из расписания. Это действие нельзя отменить.",
+          "📅",
+          async () => {
+            const res = await fetch(`/api/schedule/${id}`, {
+              method: "DELETE",
+            });
+            const result = await res.json();
+            if (result.success) location.reload();
+          },
+        );
+      }
+
+      // ===== ДЗ =====
+      async function addHomework() {
+        const data = {
+          subject: document.getElementById("hw-subject").value,
+          title: document.getElementById("hw-desc").value,
+          deadline: document.getElementById("hw-deadline").value,
+          status: "В процессе",
+        };
+        if (!data.subject || !data.title) return;
+        const res = await fetch("/api/homework", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+        });
+        const result = await res.json();
+        if (result.success) {
+          document.getElementById("modal-hw").classList.remove("open");
+          location.reload();
+        }
+      }
+
+      async function deleteHomework(id) {
+        showConfirm(
+          "Удалить задание?",
+          "Домашнее задание будет удалено безвозвратно.",
+          "📝",
+          async () => {
+            const res = await fetch(`/api/homework/${id}`, {
+              method: "DELETE",
+            });
+            const result = await res.json();
+            if (result.success) document.getElementById("hw-" + id).remove();
+          },
+        );
+      }
+
+      // ===== ПОСЕЩАЕМОСТЬ =====
+      function markAttend(btn, type, studentId, date) {
+        const row = btn.closest(".attend-btns");
+        row
+          .querySelectorAll(".btn-attend")
+          .forEach((b) => b.classList.remove("present", "absent"));
+        btn.classList.add(type);
+        fetch("/api/attendance", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            date: date,
+            records: [{ student_id: studentId, status: type }],
+          }),
+        });
+        updateStats();
+      }
+
+      // ===== СОБЫТИЯ =====
+      async function addEvent() {
+        const data = {
+          title: document.getElementById("new-ev-title").value,
+          type: document.getElementById("new-ev-type").value,
+          date: document.getElementById("new-ev-date").value,
+          time: document.getElementById("new-ev-time").value,
+          teacher: document.getElementById("new-ev-teacher").value,
+          room: document.getElementById("new-ev-room").value,
+          description: document.getElementById("new-ev-desc").value,
+        };
+        if (!data.title || !data.date) return;
+        const res = await fetch("/api/events", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+        });
+        const result = await res.json();
+        if (result.success) {
+          document.getElementById("modal-event").classList.remove("open");
+          location.reload();
+        }
+      }
     </script>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.min.js"></script>
